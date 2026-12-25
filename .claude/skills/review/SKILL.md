@@ -18,11 +18,11 @@ You are the orchestrator. Follow the orchestration rules in CLAUDE.md. If the ap
 
 ## Fixes
 1. Send KRITIČNO findings, and VISOKO findings with a small fix, to the developer who owns the file. Developers with overlapping files work one after another.
-2. Then rerun only the agents that reported those findings, plus the full test suite.
+2. Then rerun only the agents that reported those findings, the full test suite, and `code-reviewer` on the diff of the fixes. Fixes introduce new faults.
 3. **At most three rounds.** In the third, run a Sonnet developer that already failed twice with `model: opus`.
 4. If a KRITIČNO finding remains after round three, stop. Show the user the problem, what was tried, and two or three options with your recommendation.
 
 A finding is never closed by weakening a test, lowering its severity or removing a feature without the user's consent.
 
 ## Finish
-Report the verdict, the number of findings per severity with how many were fixed, and what remains open. If nothing critical remains, the next step is `/ship <app>`.
+Have `qa-engineer` update `docs/qa/report.md` with the E2E results. Report the verdict, the number of findings per severity with how many were fixed, and what remains open. If nothing critical remains, the next step is `/ship <app>`.

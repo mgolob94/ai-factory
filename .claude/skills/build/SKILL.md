@@ -16,9 +16,10 @@ You are the orchestrator. Follow the orchestration rules in CLAUDE.md. If the ap
 
 ## Scaffold, only if `apps/<app>/package.json` is missing
 1. Run `create-next-app` in a temporary directory, because it refuses a folder that already has files. Use TypeScript, Tailwind, ESLint, App Router, `src/`, npm, and no git.
-2. Copy the result into `apps/<app>/` without overwriting `docs/`. Set the package name.
-3. Add the scripts `typecheck`, `test` and `test:e2e`, plus Vitest and Playwright.
-4. Confirm that typecheck, lint and build pass, then commit.
+2. Copy the result into `apps/<app>/` without overwriting `docs/`. Set the package name. Remove the template README text, demo SVGs and fonts, and add `!.env.example` to the app's `.gitignore`, because the template ignores every `.env*` file.
+3. Install the dependencies listed in `docs/architecture.md` and check their peer ranges, since the newest TypeScript or ESLint is not always supported yet. Run `npx shadcn` yourself, because it changes `package.json`. If its registry is unreachable, `ux-ui-designer` writes the components by hand.
+4. Add the scripts `typecheck`, `test` and `test:e2e`, plus Vitest and Playwright.
+5. Confirm that typecheck, lint and build pass, then commit.
 
 ## Waves
 For each wave in `docs/tasks.md`:
@@ -29,7 +30,7 @@ For each wave in `docs/tasks.md`:
 5. Send a failure back to the agent that owns the file, with the exact output.
 6. Update the status in `docs/tasks.md` and commit the wave.
 
-`ux-writer` completes the translations after the screens exist. Skip agents the app does not need, and say which.
+`ux-writer` runs in the first wave when the plan fixes the message keys, otherwise after the screens exist. Skip agents the app does not need, and say which.
 
 ## Finish
 Report what works, what does not, and how to start the app locally. The next step is `/review <app>`.

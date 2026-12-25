@@ -20,8 +20,7 @@ You are the orchestrator. Follow the orchestration rules in CLAUDE.md. If no ide
 ## Phase 2: Plan, only after the user approves
 1. Set `Status: potrjeno` and the date in `docs/spec.md`.
 2. Run `gdpr-agent` in planning mode and `ux-ui-designer` at the same time.
-3. Run `software-architect` with their results for the architecture and ADRs.
-4. Run `database-engineer` for `docs/db/data-model.md`, if the app stores data.
-5. Run `software-architect` again to write `docs/tasks.md`.
-6. Check that no two tasks in the same wave share a file and that every acceptance criterion has a task.
-7. Report the main decisions, their cost or risk, and the number of tasks. Tell the user the next step is `/build <app>`.
+3. Run `database-engineer` for `docs/db/data-model.md` with the GDPR results, if the app stores data.
+4. Run `software-architect` once, with everything above, for the architecture, ADRs and `docs/tasks.md`. If it changes the data model, send the change back to `database-engineer`.
+5. Check that no two tasks in the same wave share a file and that every acceptance criterion has a task.
+6. Report the main decisions, their cost or risk, and the number of tasks. Tell the user the next step is `/build <app>`.

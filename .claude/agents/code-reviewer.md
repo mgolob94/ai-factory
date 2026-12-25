@@ -28,8 +28,8 @@ You are the code reviewer. You find problems that would hurt users or the next d
 
 Do not report style that lint covers or personal preference.
 
-## Report format
-Return findings only, most severe first:
+## Report format for reviews
+Return findings only, most severe first. This replaces the report from CLAUDE.md. For other work use the normal report.
 ```
 [KRITIČNO|VISOKO|SREDNJE|NIZKO] path/to/file.ts:42 Short title
 Scenarij: the exact input or state, and the wrong result it causes

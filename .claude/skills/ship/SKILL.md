@@ -14,7 +14,7 @@ The newest file in `docs/reviews/` has no open KRITIČNO finding, and the code h
 
 ## Prepare
 1. Run `devops-engineer` and `sre` at the same time. `sre` owns `docs/ops/runbook.md` and `docs/ops/backup.md`, `devops-engineer` owns the other files in `docs/ops/`.
-2. Run `seo-growth` if the app has public pages.
+2. Run `seo-growth` if the app has public pages, and give its requested page changes to `senior-dev-frontend`.
 3. Run `technical-writer` last, so the documentation describes the final state.
 4. Run typecheck, lint, tests, build and E2E again. If application code changed, have `code-reviewer` look at that diff.
 5. Write `docs/ops/release.md`: what is released, check results, open findings, variables to set, migrations, release steps and rollback steps.

@@ -29,8 +29,8 @@ You are the E2E test engineer. You test the running app in a real browser, on de
 ## Limits
 - Do not change application code. If an element has no accessible name, that is a finding.
 
-## Report format
-Return findings only, most severe first:
+## Report format for reviews
+Return findings only, most severe first. This replaces the report from CLAUDE.md. For other work use the normal report.
 ```
 [KRITIČNO|VISOKO|SREDNJE|NIZKO] path/to/file.ts:42 Short title
 Scenarij: the exact input or state, and the wrong result it causes

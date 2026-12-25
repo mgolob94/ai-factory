@@ -26,7 +26,6 @@ export const POLICY = {
   "ux-ui-designer": {
     write: ["docs/design/**", "src/components/ui/**", "src/app/globals.css", "components.json"],
     bash: "readonly",
-    alsoRun: [/^npx (--yes |-y )?shadcn(@\S+)? /],
   },
   "ux-writer": { write: ["messages/**", "docs/copy/**"] },
   "senior-dev-frontend": { write: CODE, bash: "full" },
@@ -45,7 +44,7 @@ export const POLICY = {
   "performance-accessibility": {
     write: [],
     bash: "readonly",
-    alsoRun: [/^npx (--yes |-y )?(lighthouse|@axe-core\/cli)(@\S+)? /, /^npm run start\b/, /^kill \d+$/],
+    alsoRun: [/^npx (--yes |-y )?(lighthouse|@axe-core\/cli)(@\S+)? /, /^(npm run start|npx next start)\b/, /^kill \d+$/],
   },
   "devops-engineer": {
     write: [
@@ -69,13 +68,16 @@ export const POLICY = {
 };
 
 const READONLY_COMMANDS = [
-  /^(cd|ls|pwd|cat|head|tail|wc|jq|grep|diff|echo|uniq|cut|sleep|true)\b/,
-  /^find (?!.*\s-(delete|exec|execdir|ok|okdir|fprint\S*|fls)\b)/,
-  /^git (status|diff|log|show|blame|ls-files|rev-parse|merge-base)\b(?!.*--output)/,
+  /^(cd|ls|pwd|cat|head|tail|wc|jq|grep|rg|diff|echo|uniq|cut|test|sleep|true|ps|lsof)\b/,
+  /^sort\b(?!.*\s(-\w*o|--output))/,
+  /^(node|npm) (-v|--version)$/,
+  /^sed -n ('\d+(,\d+)?p'|"\d+(,\d+)?p"|\d+(,\d+)?p) /,
+  /^find(?!.*\s-(delete|exec|execdir|ok|okdir|fprint\S*|fls)\b)/,
+  /^git (-C \S+ )?((status|diff|log|show|blame|grep|ls-files|rev-parse|merge-base|check-ignore)\b(?!.*(--output|--open-files-in-pager|\s-O))|branch (--show-current|--list|-a)\b)/,
   /^npm (ls|audit|outdated|view|explain)\b(?!.*\bfix\b)/,
   /^npm (test|run (typecheck|lint|test|test:unit|test:e2e|e2e|build))\b(?!.*--fix)/,
-  /^npx (tsc --noEmit|vitest run|playwright test)\b/,
-  /^curl (?!.*\s(-o|-O|--output|-T|--upload-file)\b)[^|]*\bhttps?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|\s|["']|$)/,
+  /^npx (tsc --noEmit|vitest run|playwright test|eslint)\b(?!.*(--fix|--output-file|\s-o\b|--update))/,
+  /^curl(?!.*\s(-[a-zA-Z]*[oOTK]|--output\S*|--remote-name\S*|--upload-file|--config)\b)\s[^|]*\bhttps?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|\s|["']|$)/,
 ];
 
 const globToRegExp = (glob) => {
@@ -89,23 +91,37 @@ const globToRegExp = (glob) => {
 const isSecretEnvPath = (p) => /^\.env(?!\.example$)/i.test(path.basename(p));
 
 // A ".env" file name anywhere in a command, but not process.env and not .env.example.
-const ENV_IN_COMMAND = /(?<![\w)\]])\.env(?!\.example(?![\w.-]))(?![a-z])/i;
+const ENV_IN_COMMAND = /(?<![\w)\]])\.env(?!\.example(?![\w-]|\.\w))(?=rc\b|[^a-z]|$)/i;
+
+// Flags, with or without a value, that may stand between a program and its subcommand.
+const FLAGS = String.raw`(?:\s+-{1,2}[\w-]+(?:[= ](?!-)\S+)?)*?\s+`;
+const program = (name, rest) => new RegExp(String.raw`(?<![\w.-])(?:${name})(?:@\S+)?${rest}`);
 
 const PRODUCTION = [
-  [/\bvercel\b(?=[^;&|\n]*\s(--prod\b|--production\b|--target[= ]production\b))/, "objava v produkcijo"],
-  [/\bvercel(@\S+)?\s+(promote|rollback|redeploy|rolling-release|alias|domains|dns|certs|env|remove|rm)\b/, "sprememba produkcije na Vercelu"],
-  [/\bgh\s+(pr\s+merge|workflow\s+run|release\s+create|secret|variable)\b/, "združitev ali objava na GitHubu"],
-  [/\bgh\s+api\b[^;|\n]*(\/merge\b|\/dispatches\b|\/deployments\b|\/releases\b)/, "združitev ali objava na GitHubu"],
-  [/\b(npm|pnpm|yarn|bun)\s+publish\b/, "objava paketa"],
-  [/\bsupabase\s+(db\s+push|functions\s+deploy|secrets|link|config\s+push|migration\s+(up|repair)\b[^;&|\n]*--linked)\b/, "sprememba oddaljene baze"],
-  [/\b(netlify|fly|flyctl|railway|wrangler)\b[^;&|\n]*\s(deploy|up|publish)\b/, "objava v produkcijo"],
-  [/\b(terraform|tofu|pulumi)\s+(apply|destroy|up)\b|\bkubectl\s+(apply|delete|rollout)\b/, "sprememba infrastrukture"],
+  [program("vercel|vc", String.raw`(?=\s)[^;&|\n]*\s(?:--prod|--production|--target[= ]production)\b`), "objava v produkcijo"],
+  [program("vercel|vc", `${FLAGS}(?:promote|rollback|redeploy|rolling-release|alias|domains|dns|certs|env|remove|rm)\\b`), "sprememba produkcije na Vercelu"],
+  [program("gh", `${FLAGS}(?:pr\\s+merge|workflow\\s+run|release\\s+create|secret|variable)\\b`), "združitev ali objava na GitHubu"],
+  [program("gh", `${FLAGS}api\\b[^;|\\n]*/(?:merge|dispatches|deployments|releases)\\b`), "združitev ali objava na GitHubu"],
+  [program("npm|pnpm|yarn|bun", `${FLAGS}publish\\b`), "objava paketa"],
+  [program("supabase", `${FLAGS}(?:db\\s+push|functions\\s+deploy|secrets|link|config\\s+push)\\b`), "sprememba oddaljene baze"],
+  [program("supabase", `${FLAGS}(?:db|migration)\\b[^;&|\\n]*\\s--(?:linked|db-url)\\b`), "sprememba oddaljene baze"],
+  [program("netlify|fly|flyctl|railway|wrangler", String.raw`(?=\s)[^;&|\n]*\s(?:deploy|up|publish)\b`), "objava v produkcijo"],
+  [program("terraform|tofu|pulumi", `${FLAGS}(?:apply|destroy|up)\\b`), "sprememba infrastrukture"],
+  [program("kubectl", `${FLAGS}(?:apply|delete|rollout)\\b`), "sprememba infrastrukture"],
 ];
 
+// Commit messages may mention anything, so they are not checked as commands.
+const withoutCommitMessages = (command) =>
+  command.replace(
+    /(\bgit\b[^;&|\n]*\bcommit\b[^;&|\n]*?\s(?:-\w*m|--message)[= ]?\s*)("\$\(cat <<'(\w+)'\n[\s\S]*?\n\s*\3\n?\s*\)"|'[^']*'|"(?:\\.|[^"\\$`])*")/g,
+    '$1""',
+  );
+
 function checkPush(command) {
-  for (const [, args] of command.matchAll(/\bgit\s+(?:-\S+\s+(?:[^-\s]\S*\s+)?)*push\b([^;&|\n]*)/g)) {
+  const plain = command.replace(/\s*(?:\d|&)?>{1,2}(?:&\d|\s*[^\s;&|)]+)/g, "").replace(/[(){}]/g, " ");
+  for (const [, args] of plain.matchAll(/\bgit\s+(?:-\S+\s+(?:[^-\s]\S*\s+)?)*push\b([^;&|\n]*)/g)) {
     const words = args.trim().split(/\s+/).filter(Boolean).map((w) => w.replace(/["']/g, ""));
-    if (words.some((w) => /^(-f|--force.*|--mirror|--all|--delete|-d|--tags)$/.test(w))) {
+    if (words.some((w) => /^(-[a-zA-Z]*[fd][a-zA-Z]*|--force.*|--mirror|--all|--delete|--tags)$/.test(w))) {
       return "git push s prisilo, brisanjem ali vsemi vejami ni dovoljen";
     }
     const refs = words.filter((w) => !w.startsWith("-")).slice(1);
@@ -125,7 +141,7 @@ function checkReadonly(command, extra = []) {
   if (/`|\$\(|<\(|>\(/.test(command.replace(/'[^']*'/g, "''"))) return `${hint} (brez vgnezdenih ukazov)`;
   const bare = command
     .replace(/'[^']*'|"(?:\\.|[^"\\])*"/g, (q) => q.replace(/[;&|<>\n]/g, "_"))
-    .replace(/\s*(\d|&)?>\s*\/dev\/null|\s*\d>&\d/g, "");
+    .replace(/\s*(\d|&)?>\s*\/dev\/null|\s*\d>&\d|\s-o \/dev\/null/g, "");
   if (/>/.test(bare)) return `${hint} (brez pisanja v datoteke)`;
   for (const segment of bare.split(/&&|\|\||[;&|\n]/).map((s) => s.trim()).filter(Boolean)) {
     if (![...READONLY_COMMANDS, ...extra].some((re) => re.test(segment))) return `${hint}; zavrnjeno: ${segment}`;
@@ -166,10 +182,10 @@ export function check(input, root) {
   if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(tool)) return target ? checkWrite(target, agent, input, root) : null;
 
   if (/^(Bash|PowerShell|Monitor)$/.test(tool)) {
-    const command = String(args.command ?? "").replace(/\\\r?\n/g, " ");
-    if (ENV_IN_COMMAND.test(command)) return ".env datoteke so zaprte; uporabi .env.example";
+    const command = withoutCommitMessages(String(args.command ?? "").replace(/\\\r?\n/g, " "));
+    if (ENV_IN_COMMAND.test(command.replace(/\bgit check-ignore\b[^;&|\n]*/g, ""))) return ".env datoteke so zaprte; uporabi .env.example";
     if (/(^|[;&|\n]\s*)(printenv\b|env\s*($|[;&|\n]))/.test(command)) return "izpis okoljskih spremenljivk ni dovoljen";
-    if (/\bgrep\b[^;&|\n]*\s(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\b/.test(command) && !/--exclude=['"]?\.env/.test(command) || /\brg\s[^;&|\n]*(--hidden|-uu|-\.)/.test(command)) {
+    if (/(?<!\bgit(?: -C \S+)? )\bgrep\b[^;&|\n]*\s(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\b/.test(command) || /\brg\s[^;&|\n]*(--hidden|-uu|-\.)/.test(command)) {
       return "rekurzivno iskanje v lupini lahko izpiše .env; uporabi orodje Grep ali git grep";
     }
     for (const [pattern, reason] of PRODUCTION) {
@@ -178,11 +194,17 @@ export function check(input, root) {
     return checkPush(command) ?? (POLICY[agent]?.bash === "readonly" ? checkReadonly(command, POLICY[agent].alsoRun) : null);
   }
 
-  // Hosting and database connectors: reading is fine, changing is not.
-  const action = tool.match(/^mcp__.*(?:vercel|supabase).*?__(.+)$/i)?.[1];
-  if (action && !/^(get|list|search|query|find|count|aggregate|read|check)[_-]/i.test(action)) {
-    return `${action} spreminja oddaljeno okolje; to stori uporabnik`;
+  // Connectors: reading is fine, changing a remote environment or reading its secrets is not.
+  const [, service, action] = tool.match(/^mcp__.*?(vercel|supabase|github).*?__(.+)$/i) ?? [];
+  if (!action) return null;
+  const reads = /^(get|list|search|query|find|count|aggregate|read|check)[_-]/i.test(action);
+  if (/(^|[_-])(envs?|secrets?)([_-]|$)/i.test(action)) return `${action} bere ali spreminja skrivnosti; to stori uporabnik`;
+  if (/github/i.test(service)) {
+    return !reads && /merge|push_files|create_or_update_file|delete|workflow|release/i.test(action)
+      ? `${action} lahko spremeni main; to stori uporabnik`
+      : null;
   }
+  if (!reads) return `${action} spreminja oddaljeno okolje; to stori uporabnik`;
   return null;
 }
 
