@@ -23,9 +23,9 @@ export function Breakdown({ locale, labels, split }: BreakdownProps) {
   return (
     <dl className="flex flex-col gap-2 border-t border-dashed border-input pt-3">
       {rows.map((row) => (
-        <div key={row.key} className="flex items-baseline justify-between gap-3">
-          <dt className="min-w-0 text-muted-foreground">{row.label}</dt>
-          <dd className="font-mono whitespace-nowrap tabular-nums">
+        <div key={row.key} className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <dt className="flex-[1_1_7rem] wrap-break-word text-muted-foreground">{row.label}</dt>
+          <dd className="ml-auto font-mono whitespace-nowrap tabular-nums">
             {formatEuro(row.cents, locale)}
           </dd>
         </div>

@@ -25,5 +25,49 @@
     "paid": "Total paid",
     "surplus": "Extra due to rounding",
     "incomplete": "Enter valid values to see the result."
+  },
+  "privacy": {
+    "link": "Privacy",
+    "back": "Back to the calculator",
+    "title": "Privacy",
+    "sections": {
+      "controller": {
+        "heading": "Controller",
+        "name": "[IZPOLNI: controller name]",
+        "email": "Email: [IZPOLNI: contact email]"
+      },
+      "app": {
+        "heading": "The app",
+        "body": "The Split the bill app does not collect personal data. The amounts and numbers you enter stay on your device. We use no cookies or analytics."
+      },
+      "logs": {
+        "heading": "Server logs",
+        "body": "When you visit the site, the server records in an access log your IP address, the time, the requested address, the response status, browser information and the address of the page you came from, if your browser sends it. The site cannot be shown without the data needed to make the connection."
+      },
+      "purpose": {
+        "heading": "Purpose and legal basis",
+        "body": "We process this data to deliver the site, keep it secure and fix faults. The legal basis is our legitimate interest in a working and secure site (Article 6(1)(f) of the General Data Protection Regulation, GDPR)."
+      },
+      "recipients": {
+        "heading": "Recipients",
+        "body": "The server is provided by Hetzner Online GmbH, which processes the data on our behalf (processor). The server is located in the European Union."
+      },
+      "retention": {
+        "heading": "Retention",
+        "body": "We keep the logs for no more than 14 days, after which they are deleted automatically."
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": "You can ask for access to your data, its rectification or erasure, or restriction of processing. Write to the email address above. There is no automated decision-making or profiling."
+      },
+      "objection": {
+        "heading": "Right to object",
+        "body": "You can object at any time, on grounds relating to your particular situation, to processing based on legitimate interest. Write to the email address above."
+      },
+      "complaints": {
+        "heading": "Complaints",
+        "body": "You can lodge a complaint with the Information Commissioner of the Republic of Slovenia (Informacijski pooblaščenec), Dunajska cesta 22, 1000 Ljubljana, gp.ip@ip-rs.si, www.ip-rs.si."
+      }
+    }
   }
 }

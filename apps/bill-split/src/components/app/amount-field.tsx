@@ -25,7 +25,7 @@ export function AmountField({ id, label, error, onValueChange, ...props }: Amoun
         aria-invalid={error !== null}
         aria-describedby={error === null ? undefined : errorId}
         // Keeps a focused field clear of the sticky result tile.
-        className="scroll-mt-32"
+        className="scroll-mt-32 px-[min(0.75rem,3.75vw)]"
         onChange={(event) => onValueChange(event.target.value)}
       />
       {/* Always rendered so that screen readers notice the message appearing. */}

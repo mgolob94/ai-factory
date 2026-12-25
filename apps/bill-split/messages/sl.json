@@ -25,5 +25,49 @@
     "paid": "Skupaj plačano",
     "surplus": "Presežek zaradi zaokrožitve",
     "incomplete": "Za izračun vnesite veljavne podatke."
+  },
+  "privacy": {
+    "link": "Zasebnost",
+    "back": "Nazaj na izračun",
+    "title": "Zasebnost",
+    "sections": {
+      "controller": {
+        "heading": "Upravljavec",
+        "name": "[IZPOLNI: ime upravljavca]",
+        "email": "E-pošta: [IZPOLNI: kontaktni e-naslov]"
+      },
+      "app": {
+        "heading": "Aplikacija",
+        "body": "Aplikacija Razdeli račun ne zbira osebnih podatkov. Vneseni zneski in števila ostanejo na vaši napravi. Ne uporabljamo piškotkov ali analitike."
+      },
+      "logs": {
+        "heading": "Dnevniki strežnika",
+        "body": "Ob obisku strani strežnik v dnevnik dostopa zapiše vaš IP-naslov, čas, zahtevani naslov, stanje odgovora, podatke o brskalniku in naslov strani, s katere ste prišli, če ga brskalnik pošlje. Brez teh podatkov, potrebnih za povezavo, strani ni mogoče prikazati."
+      },
+      "purpose": {
+        "heading": "Namen in pravna podlaga",
+        "body": "Podatke obdelujemo za dostavo strani, varnost in odpravljanje napak. Podlaga je naš zakoniti interes za delujočo in varno stran (člen 6(1)(f) Splošne uredbe o varstvu podatkov, GDPR)."
+      },
+      "recipients": {
+        "heading": "Prejemniki",
+        "body": "Strežnik zagotavlja Hetzner Online GmbH, ki podatke obdeluje v našem imenu (obdelovalec). Strežnik je v Evropski uniji."
+      },
+      "retention": {
+        "heading": "Hramba",
+        "body": "Dnevnike hranimo največ 14 dni, nato se samodejno izbrišejo."
+      },
+      "rights": {
+        "heading": "Vaše pravice",
+        "body": "Zahtevate lahko dostop do svojih podatkov, njihov popravek, izbris ali omejitev obdelave. Pišite na zgornji e-naslov. Avtomatiziranega odločanja in profiliranja ni."
+      },
+      "objection": {
+        "heading": "Pravica do ugovora",
+        "body": "Obdelavi, ki temelji na zakonitem interesu, lahko iz razlogov, povezanih z vašim posebnim položajem, kadar koli ugovarjate na zgornji e-naslov."
+      },
+      "complaints": {
+        "heading": "Pritožba",
+        "body": "Pritožbo lahko vložite pri Informacijskem pooblaščencu Republike Slovenije, Dunajska cesta 22, 1000 Ljubljana, gp.ip@ip-rs.si, www.ip-rs.si."
+      }
+    }
   }
 }

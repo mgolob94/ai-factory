@@ -1,20 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 
 import { AmountField } from "@/components/app/amount-field";
+import { type Field, INITIAL_VALUES, NO_ERRORS, useAppState } from "@/components/app/app-state";
 import { Breakdown } from "@/components/app/breakdown";
-import { LanguageSwitch } from "@/components/app/language-switch";
+import { PageHeader } from "@/components/app/page-header";
 import { ResultTile } from "@/components/app/result-tile";
 import { Card } from "@/components/ui/card";
 import { messages } from "@/i18n/messages";
 import { calculateSplit, parseBillCents, parsePeople, parseTipPercent } from "@/lib/bill";
-import type { Locale } from "@/lib/format";
-
-type Field = "bill" | "tip" | "people";
-
-const INITIAL_VALUES: Record<Field, string> = { bill: "", tip: "10", people: "2" };
-const NO_ERRORS: Record<Field, boolean> = { bill: false, tip: false, people: false };
 
 const PARSERS: Record<Field, (raw: string) => number | null> = {
   bill: parseBillCents,
@@ -29,10 +24,7 @@ function hasError(field: Field, value: string) {
 }
 
 export function BillSplitter() {
-  const [locale, setLocale] = useState<Locale>("sl");
-  const [values, setValues] = useState(INITIAL_VALUES);
-  // Set when a field is left with an invalid value, cleared as soon as it is valid again.
-  const [flagged, setFlagged] = useState(NO_ERRORS);
+  const { locale, setLocale, values, setValues, flagged, setFlagged } = useAppState();
   const t = messages[locale];
 
   // Text typed before hydration exists only in the DOM, so adopt it when the card is attached.
@@ -49,13 +41,7 @@ export function BillSplitter() {
     }
     setValues(typed);
     setFlagged(errors);
-  }, []);
-
-  // The root layout does not rerender on a language switch.
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.title = messages[locale].title;
-  }, [locale]);
+  }, [setValues, setFlagged]);
 
   const billCents = parseBillCents(values.bill);
   const tipPercent = parseTipPercent(values.tip);
@@ -83,15 +69,12 @@ export function BillSplitter() {
 
   return (
     <Card ref={adoptTypedText} className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <header className="flex items-center justify-between gap-3">
-        <h1 className="text-lg/6 font-bold">{t.title}</h1>
-        <LanguageSwitch locale={locale} labels={t.language} onChange={setLocale} />
-      </header>
+      <PageHeader title={t.title} locale={locale} labels={t.language} onLocaleChange={setLocale} />
 
       <ResultTile locale={locale} labels={t.result} split={split} />
 
       <AmountField {...fieldProps("bill")} inputMode="decimal" />
-      <div className="grid grid-cols-2 items-start gap-2.5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] items-start gap-2.5">
         <AmountField {...fieldProps("tip")} inputMode="numeric" />
         <AmountField {...fieldProps("people")} inputMode="numeric" />
       </div>
