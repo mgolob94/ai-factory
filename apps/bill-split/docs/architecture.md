@@ -1,6 +1,6 @@
 # Razdeli račun: arhitektura
 
-Next.js 16.5.3 (App Router, `cacheComponents`), React 19.3, Tailwind 4, TypeScript strict. Ena statična stran; ves izračun teče v brskalniku.
+Next.js 16.5.3 (App Router), React 19.3, Tailwind 4, TypeScript strict. Ena statična stran; ves izračun teče v brskalniku.
 
 ## Komponente in meja strežnik/odjemalec
 | Datoteka | Vrsta | Naloga |
