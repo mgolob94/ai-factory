@@ -25,7 +25,7 @@ export function LanguageSwitch({ disabled }: { disabled: boolean }) {
           variant="ghost"
           size="sm"
           lang={locale}
-          aria-label={names[locale]}
+          aria-label={`${locale.toUpperCase()} – ${names[locale]}`}
           aria-current={locale === current ? "true" : undefined}
           disabled={disabled}
           className={cn("font-normal", locale === current && "font-bold underline underline-offset-4")}

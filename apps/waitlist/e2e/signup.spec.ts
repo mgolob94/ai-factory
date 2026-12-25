@@ -104,6 +104,25 @@ test("F1.4 a pending submit cannot be sent again", async ({ page }) => {
   expect(posts.count).toBe(1);
 });
 
+test("F1.4 focus stays on the submit button while a signup is pending", async ({ page }) => {
+  await page.goto("/sl");
+  const posts = await holdPosts(page);
+  await page.getByLabel(sl.signup.emailLabel).fill(newEmail());
+  await button(page, sl.signup.submit).focus();
+  await page.keyboard.press("Enter");
+
+  await expect.poll(() => posts.count).toBe(1);
+  const pending = button(page, sl.signup.submitting);
+  await expect(pending).toHaveAttribute("aria-busy", "true");
+  await expect(pending).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(pending).toBeFocused();
+
+  posts.release();
+  await expect(heading(page, sl.result.title)).toBeFocused();
+  expect(posts.count).toBe(1);
+});
+
 test.describe("failed requests", () => {
   test.use({ allowedErrors: [abortedRequest] });
 

@@ -79,7 +79,7 @@ describe("createSignupAction", () => {
     const input = insert.mock.calls[0][0];
     expect(Object.keys(input).sort()).toEqual(["email", "noticeVersion", "tokenHash"]);
     expect(input.email).toBe(EMAIL);
-    expect(input.noticeVersion).toBe("v1");
+    expect(input.noticeVersion).toBe("v2");
     expect(hex(input.tokenHash)).toBe(sha256(result.token));
   });
 

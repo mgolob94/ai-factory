@@ -3,6 +3,10 @@ import type { Page } from "@playwright/test";
 
 import { button, en, expect, heading, linkText, newEmail, signUp, sl, test } from "./fixtures";
 
+// The accessible names start with the visible text (WCAG 2.5.3); they are not translated.
+const toEnglish = `EN – ${en.common.english}`;
+const toSlovenian = `SL – ${sl.common.slovenian}`;
+
 const switchTo = (page: Page, name: string) => button(page, name).click();
 
 async function expectLanguage(page: Page, lang: "sl" | "en", title: string) {
@@ -18,7 +22,7 @@ test("F1.6 switching on the form and the result keeps the state", async ({ page 
   await button(page, sl.signup.submit).click();
   await expect(page.getByText(sl.signup.invalidEmail)).toBeVisible();
 
-  await switchTo(page, en.common.english);
+  await switchTo(page, toEnglish);
   await expectLanguage(page, "en", en.signup.title);
   await expect(page.getByText(en.signup.invalidEmail)).toBeVisible();
   await expect(page.getByText(en.signup.noticeDeletion)).toBeVisible();
@@ -31,7 +35,7 @@ test("F1.6 switching on the form and the result keeps the state", async ({ page 
   const link = await linkText(page).innerText();
   expect(link).toContain("/en/my-signup#");
 
-  await switchTo(page, sl.common.slovenian);
+  await switchTo(page, toSlovenian);
   await expectLanguage(page, "sl", sl.result.title);
   await expect(page.getByText(sl.result.warning)).toBeVisible();
   await expect(linkText(page)).toHaveText(link.replace("/en/", "/sl/"));
@@ -45,7 +49,7 @@ test("F1.6 the signup page, dialog and end screens work in English", async ({ pa
   await page.goto(link);
   await expect(page.getByText(issued("sl-SI"))).toBeVisible();
 
-  await switchTo(page, en.common.english);
+  await switchTo(page, toEnglish);
   await expectLanguage(page, "en", en.view.title);
   await expect(page.getByText(email)).toBeVisible();
   await expect(page.getByText(issued("en-GB"))).toBeVisible();
@@ -54,12 +58,12 @@ test("F1.6 the signup page, dialog and end screens work in English", async ({ pa
   await expect(page.getByRole("alertdialog", { name: en.confirm.title })).toBeVisible();
   await button(page, en.confirm.confirm).click();
   await expectLanguage(page, "en", en.deleted.title);
-  await switchTo(page, sl.common.slovenian);
+  await switchTo(page, toSlovenian);
   await expectLanguage(page, "sl", sl.deleted.title);
 
   await page.reload();
   await expectLanguage(page, "sl", sl.notFound.title);
-  await switchTo(page, en.common.english);
+  await switchTo(page, toEnglish);
   await expectLanguage(page, "en", en.notFound.title);
 });
 

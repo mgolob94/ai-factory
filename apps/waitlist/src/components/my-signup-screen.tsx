@@ -56,6 +56,13 @@ export function MySignupScreen() {
   // A response for a previous token is never shown.
   const result = loaded && loaded.token === token ? loaded.result : null;
 
+  // Same key on every screen, so the live region stays mounted and changes are announced.
+  const status = (text: string | false) => (
+    <p key="status" role="status" className={text ? undefined : "sr-only"}>
+      {text}
+    </p>
+  );
+
   if (deleted && token === "") {
     return (
       <ScreenShell title={m.deleted.title}>
@@ -63,6 +70,7 @@ export function MySignupScreen() {
           {m.deleted.title}
         </ScreenTitle>
         <p>{m.deleted.body}</p>
+        {status(false)}
         <ToForm variant="outline" />
       </ScreenShell>
     );
@@ -75,6 +83,7 @@ export function MySignupScreen() {
           {m.notFound.title}
         </ScreenTitle>
         <p>{m.notFound.body}</p>
+        {status(false)}
         <ToForm />
       </ScreenShell>
     );
@@ -88,7 +97,7 @@ export function MySignupScreen() {
       <ScreenTitle key={attempt} autoFocus={attempt > 0}>
         {m.view.title}
       </ScreenTitle>
-      {loading && <p role="status">{m.view.loading}</p>}
+      {status(loading && m.view.loading)}
       {result?.status === "error" && (
         <>
           <Alert variant="destructive">{m.view.readError}</Alert>
@@ -157,7 +166,7 @@ function FoundSignup({
   const [failed, setFailed] = useState(false);
   const confirmRef = useRef<HTMLButtonElement>(null);
 
-  // The buttons lose focus while disabled; put it back for a retry.
+  // Focus may have moved to Cancel during the call; put it on the retry button.
   useEffect(() => {
     if (failed) confirmRef.current?.focus();
   }, [failed]);
@@ -215,21 +224,25 @@ function FoundSignup({
           </AlertDialogHeader>
           {failed && <Alert variant="destructive">{m.confirm.error}</Alert>}
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>{m.confirm.cancel}</AlertDialogCancel>
+            {/* `aria-disabled` keeps focus in the dialog; `onOpenChange` ignores the click. */}
+            <AlertDialogCancel aria-disabled={deleting}>{m.confirm.cancel}</AlertDialogCancel>
             <AlertDialogAction
               ref={confirmRef}
               variant="destructive"
-              disabled={deleting}
+              aria-disabled={deleting}
               aria-busy={deleting}
               onClick={(event) => {
                 // The dialog stays open until the server answers.
                 event.preventDefault();
-                void remove();
+                if (!deleting) void remove();
               }}
             >
               {deleting ? m.confirm.deleting : m.confirm.confirm}
             </AlertDialogAction>
           </AlertDialogFooter>
+          <p role="status" className="sr-only">
+            {deleting && m.confirm.deleting}
+          </p>
         </AlertDialogContent>
       </AlertDialog>
     </>

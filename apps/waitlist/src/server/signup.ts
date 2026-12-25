@@ -7,7 +7,7 @@ import { deleteSignupByTokenHash, findSignupByTokenHash, insertSignup } from "@/
 import type { CreateSignupResult, DeleteSignupResult, ViewSignupResult } from "./types";
 
 // Increase whenever the notice text next to the form changes.
-const NOTICE_VERSION = "v1";
+const NOTICE_VERSION = "v2";
 
 const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
 const tokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);

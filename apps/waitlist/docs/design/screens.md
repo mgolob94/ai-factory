@@ -66,7 +66,7 @@ Potrditveno okno (`AlertDialog`): naslov »Izbrišem prijavo?«, opis »Tega ni 
 | Prazno | S5 |
 | Napaka branja | `Alert` »Prijave trenutno ni mogoče prikazati.« in gumb »Poskusi znova« |
 | Brisanje | Gumba onemogočena, »Brišem …« |
-| Napaka izbrisa | `Alert` v oknu: »Izbris ni uspel. Vaša prijava je še shranjena. Poskusite znova.« |
+| Napaka izbrisa | `Alert` v oknu: »Izbrisa ni bilo mogoče potrditi. Poskusite znova. Poskusite znova.« |
 | Uspeh | S4 |
 
 ## S4 Izbrisano (stanje osebne strani, brez svoje poti)

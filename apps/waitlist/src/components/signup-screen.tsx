@@ -81,9 +81,22 @@ export function SignupScreen() {
           <p>{m.signup.noticeData}</p>
           <p>{m.signup.noticeDeletion}</p>
         </div>
-        <Button type="submit" className="w-full" disabled={pending} aria-busy={pending}>
+        {/* `aria-disabled`, not `disabled`: the button keeps focus while the call runs. */}
+        <Button
+          type="submit"
+          className="w-full"
+          aria-disabled={pending}
+          aria-busy={pending}
+          onClick={(event) => {
+            // Also stops Enter in the field, which clicks this button.
+            if (pending) event.preventDefault();
+          }}
+        >
           {pending ? m.signup.submitting : m.signup.submit}
         </Button>
+        <p role="status" className="sr-only">
+          {pending && m.signup.submitting}
+        </p>
       </form>
     </ScreenShell>
   );

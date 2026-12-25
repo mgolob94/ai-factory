@@ -44,6 +44,42 @@ test("F3.1 deleting needs confirmation and removes every link", async ({ page })
   }
 });
 
+test("F3.1 focus stays in the dialog while deletion is pending and Escape does not close it", async ({
+  page,
+}) => {
+  const email = newEmail();
+  await page.goto(await signUp(page, email));
+  await button(page, sl.view.delete).click();
+  const posts = await holdPosts(page);
+  await button(page, sl.confirm.confirm).focus();
+  await page.keyboard.press("Enter");
+
+  await expect.poll(() => posts.count).toBe(1);
+  const dialog = page.getByRole("alertdialog", { name: sl.confirm.title });
+  const pending = button(page, sl.confirm.deleting);
+  await expect(pending).toHaveAttribute("aria-busy", "true");
+  await expect(pending).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  // `data-state` as well: a closing dialog stays visible during its animation.
+  await expect(dialog).toHaveAttribute("data-state", "open");
+  await expect(pending).toBeFocused();
+  // The dialog traps focus: Tab cycles between its two buttons.
+  for (const key of ["Tab", "Tab", "Shift+Tab"]) {
+    await page.keyboard.press(key);
+    await expect(dialog.locator(":focus")).toHaveCount(1);
+  }
+  await button(page, sl.confirm.cancel).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveAttribute("data-state", "open");
+  await expect(button(page, sl.confirm.cancel)).toBeFocused();
+
+  posts.release();
+  await expect(heading(page, sl.deleted.title)).toBeFocused();
+  expect(posts.count).toBe(1);
+});
+
 test("F2.2 F3.1 a deleted link pasted again never shows the address", async ({ page }) => {
   const email = newEmail();
   const link = await signUp(page, email);
