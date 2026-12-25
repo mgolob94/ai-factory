@@ -49,7 +49,7 @@ export const POLICY = {
   "devops-engineer": {
     write: [
       "/.github/**", "docs/ops/**", "vercel.json", ".env.example", ".gitignore", ".nvmrc",
-      "package.json", "package-lock.json", "next.config.ts", "scripts/**",
+      "package.json", "package-lock.json", "next.config.ts", "scripts/**", "Dockerfile", ".dockerignore",
     ],
     bash: "full",
   },
@@ -106,6 +106,9 @@ const PRODUCTION = [
   [program("supabase", `${FLAGS}(?:db\\s+push|functions\\s+deploy|secrets|link|config\\s+push)\\b`), "sprememba oddaljene baze"],
   [program("supabase", `${FLAGS}(?:db|migration)\\b[^;&|\\n]*\\s--(?:linked|db-url)\\b`), "sprememba oddaljene baze"],
   [program("netlify|fly|flyctl|railway|wrangler", String.raw`(?=\s)[^;&|\n]*\s(?:deploy|up|publish)\b`), "objava v produkcijo"],
+  [/(?:^|[;&|(\n]\s*|\bsudo\s+)(?:ssh|scp|sftp|hcloud|kamal)\s/, "dostop do strežnika"],
+  [/(?:^|[;&|(\n]\s*)rsync\b[^;&|\n]*\s[\w.@-]+::?[\w/~.]/, "dostop do strežnika"],
+  [program("docker", `${FLAGS}(?:push|stack\\s+deploy)\\b`), "objava slike"],
   [program("terraform|tofu|pulumi", `${FLAGS}(?:apply|destroy|up)\\b`), "sprememba infrastrukture"],
   [program("kubectl", `${FLAGS}(?:apply|delete|rollout)\\b`), "sprememba infrastrukture"],
 ];

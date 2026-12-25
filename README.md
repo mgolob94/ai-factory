@@ -11,7 +11,11 @@ Potrebuješ Claude Code 2.1.349 ali novejši in Node.js 22. V korenu repozitorij
 | `/new-app <ideja>` | raziskava in specifikacija, po potrditvi še načrt | potrdiš specifikacijo |
 | `/build <ime>` | razvoj v valovih, vsak agent na svojih datotekah | |
 | `/review <ime>` | šest pregledov, popravki v največ treh krogih | če kritična napaka ostane |
-| `/ship <ime>` | CI, navodila, SEO in načrt objave | objavo v produkcijo izvedeš ti |
+| `/ship <ime>` | CI, navodila, SEO in predaja projektu Deploy | izbereš Vercel ali Hetzner in potrdiš produkcijo |
+
+## Objava
+
+Tovarna ne objavlja. `/ship` te za vsako aplikacijo vpraša, ali gre na Vercel ali Hetzner, preveri natančen commit in napiše `apps/<ime>/docs/ops/handoff.md`. Besedilo predaš projektu Deploy. Ko potrdiš produkcijo, Deploy objavi ta commit in preveri živ naslov.
 
 ## Ekipa
 
@@ -33,7 +37,7 @@ Potrebuješ Claude Code 2.1.349 ali novejši in Node.js 22. V korenu repozitorij
 | 14 | `security-agent` | **Opus** | samo bere |
 | 15 | `gdpr-agent` | Sonnet | dokumenti GDPR |
 | 16 | `performance-accessibility` | Sonnet | samo bere |
-| 17 | `devops-engineer` | Sonnet | CI, konfiguracija |
+| 17 | `devops-engineer` | Sonnet | CI, konfiguracija, predaja |
 | 18 | `sre` | Sonnet | nadzor, varnostne kopije |
 | 19 | `seo-growth` | Sonnet | metapodatki, vsebina |
 | 20 | `technical-writer` | Sonnet | navodila, changelog |
@@ -45,7 +49,7 @@ Glavna seja je orkestrator. Model za posamezno nalogo lahko zamenja: Opus pri pl
 `.claude/hooks/guard.mjs` se zažene pred vsakim klicem orodja in zavrne:
 
 - branje, pisanje in izpis datotek `.env` (dovoljen je `.env.example`)
-- objavo v produkcijo, push na `main`, združevanje PR-jev in spremembe oddaljene baze
+- objavo v produkcijo (tudi prek SSH), push na `main`, združevanje PR-jev in spremembe oddaljene baze
 - pisanje agentov zunaj njihove vloge
 
 Varovalo ni peskovnik. Razvijalci imajo dostop do lupine, ta pa lahko omejitve map obide. Zato produkcijskih ključev ne hrani na računalniku, kjer tečejo agenti, in na GitHubu zaščiti vejo `main`.

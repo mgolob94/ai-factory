@@ -22,7 +22,7 @@ blocked("ukaz", bash, [
   "git push", "git push origin", "git push origin main", "git push origin HEAD", "git push origin feat/x:main",
   "git push --force origin feat/x", "git -C apps/a push origin main", "git push origin +feat/x", "npm test && git push origin main",
   "gh pr merge 3", "gh api -X PUT repos/a/b/pulls/1/merge", "npm publish", "supabase db push", "npx supabase link",
-  "npx wrangler deploy", "terraform apply", "cat .envrc", "cat '.env'",
+  "npx wrangler deploy", "terraform apply", "cat .envrc", "ssh root@1.2.3.4 ls", "cd a && scp x host:/srv", "rsync -a out/ root@host:/srv", "docker push x/y", "hcloud server list", "cat '.env'",
   "git push origin 2>&1", "git push origin 2>&1 | tail -5", "(git push origin main)", "git push -uf origin feat/x", "git push origin main > /tmp/log",
   "npx supabase@latest db push", "supabase --workdir apps/a db push", "supabase db reset --linked", "supabase migration up --db-url x",
   "npx vercel --scope team promote x", "vercel --scope t rollback", "vercel --token x env pull", "vc --prod", "vercel --token $T deploy --prod",
@@ -33,7 +33,7 @@ allowed("ukaz", bash, [
   "npx vercel build", "npx supabase start", "gh pr view 3", "grep -n foo src/a.ts", "NODE_ENV=test npm test", "git push origin feat/main-menu",
   "git push -u origin feat/x 2>&1 | tail -3", "git commit -m 'docs: explain .env handling'", "git commit -am 'docs: vercel env setup'", "ls .env.example.",
   "git commit -m \"$(cat <<'EOF'\nfeat: x\n\nNo vercel --prod or .env here.\nEOF\n)\"", "git check-ignore .env", "git grep -rn foo", "supabase db reset", "supabase migration new x",
-  "npx vercel --version", "ls .vercel",
+  "npx vercel --version", "ls .vercel", "ssh-keygen -l -f k.pub", "rsync -a a/ b/", "docker build -t x .", "grep -n ssh docs/a.md",
 ]);
 
 const mcp = (tool_name) => check({ tool_name, tool_input: {}, cwd: ROOT }, ROOT);
@@ -59,6 +59,8 @@ const scope = [
   ["qa-engineer", "apps/a/src/server/a.ts", false],
   ["devops-engineer", ".github/workflows/a.yml", true],
   ["devops-engineer", ".claude/settings.json", false],
+  ["devops-engineer", "apps/a/Dockerfile", true],
+  ["devops-engineer", "apps/a/docs/ops/handoff.md", true],
   ["security-agent", "apps/a/docs/x.md", false],
   ["seo-growth", "apps/a/src/app/[locale]/opengraph-image.tsx", true],
   ["technical-writer", "apps/a/README.md", true],

@@ -4,7 +4,7 @@ This repository builds many apps with a team of 20 agents. Each app lives in `ap
 
 ```
 .claude/agents/   20 agents          .claude/skills/   /new-app /build /review /ship
-.claude/hooks/    guard and tests    docs/templates/   spec, ADR, GDPR register
+.claude/hooks/    guard and tests    docs/templates/   spec, ADR, GDPR register, hand-off
 apps/<app>/       src/ messages/ tests/ e2e/ docs/
 ```
 
@@ -19,7 +19,7 @@ Paths in agent instructions such as `docs/spec.md` or `src/` are relative to `ap
 - TypeScript strict. No `any`, no `@ts-ignore`.
 - Next.js App Router. Server Components by default, client components only where interaction needs them.
 - Tailwind CSS and shadcn/ui. MUI only with an ADR.
-- Defaults unless an ADR says otherwise: PostgreSQL on Supabase, Zod for validation, `next-intl` for translations, Vitest and Playwright for tests, npm, Vercel.
+- Defaults unless an ADR says otherwise: PostgreSQL on Supabase, Zod for validation, `next-intl` for translations, Vitest and Playwright for tests, npm.
 - Complete, working solutions with loading, error and empty states. Mobile first.
 - Simple and readable beats clever. No abstraction before the second use.
 - Do not rewrite code that is not part of the task, and keep existing behavior unless the task changes it.
@@ -48,4 +48,5 @@ Every agent ends with: what was done, files changed, checks run with their resul
 - Models: each agent file sets its default. Opus is used by `software-architect`, `senior-dev-backend`, `code-reviewer` and `security-agent`. Override it per call:
   - to `opus` for a Sonnet agent when the task handles payments, RLS on personal data or a migration of existing data, or after two failed attempts
   - to `sonnet` for an Opus agent when the task is routine, such as simple CRUD or a review of a small text change
+- The factory ends with a hand-off (`docs/ops/handoff.md`) for the separate project Deploy, which publishes after the user confirms. The user chooses Vercel or Hetzner for each app in `/ship`.
 - The user decides on the spec, on scope changes, on critical findings left after three rounds, and on production.
