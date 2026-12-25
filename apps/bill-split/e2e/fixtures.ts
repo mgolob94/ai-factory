@@ -6,7 +6,12 @@ export const test = base.extend<{ consoleErrors: void }>({
     async ({ page }, provide) => {
       const errors: string[] = [];
       page.on("console", (message) => {
-        if (message.type() === "error") errors.push(message.text());
+        if (message.type() !== "error") return;
+        // Offline tests only: the browser asks for the favicon again after a navigation.
+        const offlineIcon =
+          message.location().url.includes("/icon.svg") &&
+          message.text().includes("ERR_INTERNET_DISCONNECTED");
+        if (!offlineIcon) errors.push(message.text());
       });
       page.on("pageerror", (error) => errors.push(error.message));
       await provide();

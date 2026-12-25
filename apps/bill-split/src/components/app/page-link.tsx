@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { useAppState } from "@/components/app/app-state";
 import { messages } from "@/i18n/messages";
@@ -14,6 +16,14 @@ const TARGETS = {
 export function PageLink({ to }: { to: keyof typeof TARGETS }) {
   const { locale } = useAppState();
   const { href, label } = TARGETS[to];
+  const router = useRouter();
+
+  // Both pages, including the current one: the first load does not count as a prefetch, so going
+  // back without a connection would otherwise reload the page and lose the entered values.
+  useEffect(() => {
+    router.prefetch("/");
+    router.prefetch(PRIVACY_PATH);
+  }, [router]);
 
   return (
     <footer className="mt-2 flex justify-center">

@@ -87,3 +87,22 @@ for (const size of [16, 32]) {
     }
   });
 }
+
+test("values and language survive a visit to the notice without a connection", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await enter(page, "47,30", "10", "3");
+  await page.getByRole("button", { name: "EN" }).click();
+  await context.setOffline(true);
+
+  await page.getByRole("link", { name: "Privacy" }).click();
+  await expectNotice(page, "en");
+  await page.getByRole("link", { name: "Back to the calculator" }).click();
+
+  await expect(page).toHaveURL("/");
+  await expect(page).toHaveTitle("Split the bill");
+  await expect(page.getByLabel("Bill amount (€)")).toHaveValue("47,30");
+  await expect(page.getByLabel("Number of people")).toHaveValue("3");
+});

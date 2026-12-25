@@ -26,6 +26,10 @@
     "surplus": "Presežek zaradi zaokrožitve",
     "incomplete": "Za izračun vnesite veljavne podatke."
   },
+  "notFound": {
+    "title": "Stran ne obstaja",
+    "body": "Na tem naslovu ni ničesar. Preverite naslov ali se vrnite na izračun."
+  },
   "privacy": {
     "link": "Zasebnost",
     "back": "Nazaj na izračun",

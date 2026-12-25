@@ -26,6 +26,10 @@
     "surplus": "Extra due to rounding",
     "incomplete": "Enter valid values to see the result."
   },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is nothing at this address. Check the address or go back to the calculator."
+  },
   "privacy": {
     "link": "Privacy",
     "back": "Back to the calculator",

@@ -43,7 +43,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const previousPathname = useRef(pathname);
 
   const t = messages[locale];
-  const title = pathname === PRIVACY_PATH ? `${t.privacy.title} – ${t.title}` : t.title;
+  // Any other path is the 404 page.
+  const pageTitle = pathname === PRIVACY_PATH ? t.privacy.title : t.notFound.title;
+  const title = pathname === "/" ? t.title : `${pageTitle} – ${t.title}`;
 
   // The root layout does not rerender on a language switch.
   useEffect(() => {
