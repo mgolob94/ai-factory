@@ -5,10 +5,10 @@ Ogrodje in odvisnosti pripravi orkestrator (`architecture.md`, »Priprava ogrodj
 | ID | Agent | Odvisno od | Datoteke | Kriteriji | Status |
 |----|-------|------------|----------|-----------|--------|
 | **1. val** | | | | | |
-| T1 | database-engineer | - | `src/db/**`, `.gitignore` | F1.1, F1.2, F1.5, F2.1, F2.2, F3.1 (shranjevanje) | todo |
-| T2 | senior-dev-backend | - (podpisi iz pogodbe) | `src/server/**`, `next.config.ts` | F1.1, F1.2, F1.3, F1.5, F2.1, F2.2, F3.1, F3.2 (strežnik) | todo |
-| T3 | ux-ui-designer | - | `src/components/ui/**`, `src/app/globals.css`, `components.json` | F1.4, F1.7 (osnovne komponente) | todo |
-| T4 | ux-writer | - | `messages/**`, `docs/copy/**` | F1.1, F1.2, F1.3, F1.5, F1.6, F2.2, F3.1, F3.2 (besedila) | todo |
+| T1 | database-engineer | - | `src/db/**`, `.gitignore` | F1.1, F1.2, F1.5, F2.1, F2.2, F3.1 (shranjevanje) | done |
+| T2 | senior-dev-backend | - (podpisi iz pogodbe) | `src/server/**`, `next.config.ts` | F1.1, F1.2, F1.3, F1.5, F2.1, F2.2, F3.1, F3.2 (strežnik) | done |
+| T3 | ux-ui-designer | - | `src/components/ui/**`, `src/app/globals.css`, `components.json` | F1.4, F1.7 (osnovne komponente) | done |
+| T4 | ux-writer | - | `messages/**`, `docs/copy/**` | F1.1, F1.2, F1.3, F1.5, F1.6, F2.2, F3.1, F3.2 (besedila) | done |
 | **2. val** | | | | | |
 | T5 | senior-dev-frontend | T1, T2, T3, T4 | `src/app/**` razen `globals.css`, `src/i18n/**`, `src/components/*.tsx`, `messages/**` (samo manjkajoči ključi) | F1.1–F1.7, F2.1, F2.2, F3.1, F3.2 | todo |
 

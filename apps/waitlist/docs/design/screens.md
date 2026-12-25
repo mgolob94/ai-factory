@@ -6,9 +6,11 @@ Besedila so osnutki za UX pisca. Vrednosti in komponente so v `system.md`.
 - Ena sredinska kolona. Zgoraj desno preklop `SL | EN`, pod njim vsebina. Brez glave z logotipom, slik in ikon.
 - **360–375 px:** odmik 16 px levo in desno, vsebina se začne 32 px pod preklopom, gumbi so čez celo širino.
 - **1280 px:** kolona 448 px na sredini, 96 px od vrha, levo poravnano besedilo. Gumbi ostanejo čez širino kolone. Kartice ni.
+- Preklop jezika zamenja samo jezikovni del poti in ne naloži strani znova: vpisani naslov, povezava, napake in odprto okno ostanejo. Med klicem strežnika je onemogočen.
+- »Na obrazec« in »Odpri mojo prijavo« sta navadni povezavi `<a>` (poln prenos počisti stanje).
 - Vsak zaslon ima en `h1`. Ni vodoravnega drsenja; dolg e-naslov in povezava se prelomita (`break-all`).
 
-## S1 Prijava (`/`)
+## S1 Prijava (`/sl`, `/en`; `/` preusmeri na `/sl`)
 Namen: pustiti e-naslov.
 
 Vrstni red:
@@ -29,7 +31,7 @@ Komponente: `Label`, `Input`, `Button`, `Alert`.
 | Napaka strežnika | `Alert` nad poljem: »Prijave ni bilo mogoče shraniti. Poskusite znova.« Naslov ostane |
 | Uspeh | S2 |
 
-## S2 Rezultat (stanje na `/`)
+## S2 Rezultat (stanje strani S1)
 Namen: dati osebno povezavo.
 
 1. `h1`: »Prijava je shranjena« (dobi fokus)
@@ -48,7 +50,7 @@ Komponente: `Alert`, `Button`.
 
 Zaslon ne sme kazati ničesar, kar bi ločilo novo prijavo od ponovne.
 
-## S3 Osebna stran (osebna povezava)
+## S3 Osebna stran (`/[locale]/my-signup#<žeton>`)
 Namen: videti shranjeno in se izbrisati.
 
 1. `h1`: »Vaša prijava«
@@ -67,12 +69,12 @@ Potrditveno okno (`AlertDialog`): naslov »Izbrišem prijavo?«, opis »Tega ni 
 | Napaka izbrisa | `Alert` v oknu: »Izbris ni uspel. Vaša prijava je še shranjena. Poskusite znova.« |
 | Uspeh | S4 |
 
-## S4 Izbrisano (svoja pot brez žetona)
+## S4 Izbrisano (stanje osebne strani, brez svoje poti)
 1. `h1`: »Prijava je izbrisana«
 2. »Vaš e-naslov in vse povezave do njega so odstranjeni.«
 3. Gumb-povezava **»Na obrazec«** (`Button asChild`, `outline`)
 
-Stanj nalaganja, praznine in napak nima (statična stran).
+Stanj nalaganja, praznine in napak nima. Po uspešnem izbrisu odjemalec odstrani `#…` iz naslova; ponovno nalaganje ali stara povezava pokaže S5. Fokus gre na `h1`.
 
 ## S5 Prijave ni (napačna ali izbrisana povezava)
 1. `h1`: »Te prijave ni«

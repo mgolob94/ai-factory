@@ -1,0 +1,57 @@
+{
+  "common": {
+    "languageSwitch": "Izbira jezika",
+    "slovenian": "Slovenščina",
+    "english": "English",
+    "errorTitle": "Nekaj je šlo narobe",
+    "errorBody": "Strani ni bilo mogoče prikazati. Poskusite znova.",
+    "retry": "Poskusi znova",
+    "toForm": "Na obrazec"
+  },
+  "signup": {
+    "title": "Prijavite se na čakalno listo",
+    "intro": "Sporočimo vam, ko izdelek lansiramo.",
+    "emailLabel": "E-naslov",
+    "noticePurpose": "Vaš e-naslov uporabimo za obvestilo o lansiranju izdelka. Z oddajo obrazca v to privolite.",
+    "noticeData": "Shranimo e-naslov, zgoščeno vrednost kode iz vaše povezave, čas njene izdaje in različico tega obvestila. Podatke hranimo do izbrisa, najdlje 12 mesecev od prve prijave.",
+    "noticeDeletion": "Prijavo lahko izbrišete prek osebne povezave, ki jo dobite po oddaji. Če povezavo izgubite, znova oddajte isti e-naslov in dobili boste novo povezavo za izbris.",
+    "submit": "Prijavi me",
+    "submitting": "Prijavljam …",
+    "invalidEmail": "Vpišite veljaven e-naslov.",
+    "saveError": "Prijave ni bilo mogoče shraniti. Poskusite znova."
+  },
+  "result": {
+    "title": "Prijava je shranjena",
+    "warning": "Shranite povezavo zdaj. Pozneje je ne bomo mogli več prikazati. Kdor jo ima, lahko vidi in izbriše vašo prijavo.",
+    "linkLabel": "Vaša osebna povezava",
+    "copy": "Kopiraj povezavo",
+    "copied": "Povezava je kopirana.",
+    "copyFailed": "Kopiranje ni uspelo. Označite povezavo in jo kopirajte ročno.",
+    "open": "Odpri mojo prijavo"
+  },
+  "view": {
+    "title": "Vaša prijava",
+    "loading": "Nalagam …",
+    "emailLabel": "E-naslov",
+    "issuedLabel": "Povezava izdana",
+    "deleteInfo": "Z izbrisom odstranimo vaš e-naslov in vse povezave do njega.",
+    "delete": "Izbriši prijavo",
+    "readError": "Prijave trenutno ni mogoče prikazati."
+  },
+  "confirm": {
+    "title": "Izbrišem prijavo?",
+    "description": "Tega ni mogoče razveljaviti.",
+    "confirm": "Da, izbriši",
+    "deleting": "Brišem …",
+    "cancel": "Prekliči",
+    "error": "Izbris ni uspel. Vaša prijava je še shranjena. Poskusite znova."
+  },
+  "deleted": {
+    "title": "Prijava je izbrisana",
+    "body": "Vaš e-naslov in vse povezave do njega so odstranjeni."
+  },
+  "notFound": {
+    "title": "Te prijave ni",
+    "body": "Povezava ni veljavna ali pa je bila prijava izbrisana."
+  }
+}

@@ -69,7 +69,7 @@ Velikosti v `rem`. Polje nikoli pod 16 px (sicer iOS poveča stran).
 - Gibanje: samo privzeta animacija okna; pri `prefers-reduced-motion` je ni (`motion-reduce:animate-none motion-reduce:transition-none`).
 
 ## Komponente shadcn/ui
-`npx shadcn@latest add button input label alert alert-dialog`
+Komponente so v `src/components/ui/`, napisane ročno po vmesniku shadcn/ui, ker register ni dosegljiv.
 
 | Komponenta | Raba in popravki |
 |------------|------------------|
@@ -79,6 +79,12 @@ Velikosti v `rem`. Polje nikoli pod 16 px (sicer iOS poveča stran).
 | `Alert` | Opozorila in napake; pomen nosi besedilo, ne barva. Brez ikon |
 | `AlertDialog` | Samo za izbris |
 
-`Card`, `Form`, `Toast` in ikone niso potrebni. Po dodajanju preveri privzete razrede (višine, obroč fokusa), ker se med različicami shadcn razlikujejo.
+`Card`, `Form`, `Toast` in ikone niso potrebni.
+
+Pravila uporabe:
+- `Button`: velikosti `default` (najmanj 48 px) in `sm` (najmanj 44 px); dolgo besedilo se prelomi. Širino (`w-full`) doda zaslon. Onemogočen ima 80 % prosojnost, da besedilo nalaganja ostane berljivo.
+- `Alert` ima privzeto `role="alert"`; za stalno opozorilo ga je mogoče prepisati z lastnostjo `role`.
+- `AlertDialog`: v `AlertDialogFooter` je `AlertDialogCancel` v kodi pred `AlertDialogAction`. `AlertDialogAction` okno ob kliku zapre; pri izbrisu je potreben `event.preventDefault()`. Med brisanjem sta gumba `disabled`, `onEscapeKeyDown` pa mora preprečiti zapiranje.
+- Animacije okna so v `globals.css` (`--animate-*`).
 
 Lastna komponenta: `LanguageSwitch` (dva gumba `ghost`, `SL` in `EN`; izbrani je podčrtan, krepek in ima `aria-current="true"`; vsak ima `lang` in polno ime jezika za bralnike zaslona).

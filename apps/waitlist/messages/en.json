@@ -1,0 +1,57 @@
+{
+  "common": {
+    "languageSwitch": "Choose language",
+    "slovenian": "Slovenščina",
+    "english": "English",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't show this page. Please try again.",
+    "retry": "Try again",
+    "toForm": "Go to the form"
+  },
+  "signup": {
+    "title": "Join the waitlist",
+    "intro": "We'll let you know when the product launches.",
+    "emailLabel": "Email address",
+    "noticePurpose": "We use your email address to tell you about the product launch. By submitting the form, you consent to this.",
+    "noticeData": "We store your email address, a hash of the code in your link, the time the link was issued and the version of this notice. We keep this data until you delete it, for no longer than 12 months from your first signup.",
+    "noticeDeletion": "You can delete your signup using the personal link you get after submitting. If you lose the link, submit the same email address again and you'll get a new link for deleting it.",
+    "submit": "Sign me up",
+    "submitting": "Signing you up…",
+    "invalidEmail": "Enter a valid email address.",
+    "saveError": "We couldn't save your signup. Please try again."
+  },
+  "result": {
+    "title": "Your signup is saved",
+    "warning": "Save this link now. We won't be able to show it again. Anyone who has it can view and delete your signup.",
+    "linkLabel": "Your personal link",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyFailed": "Copying didn't work. Select the link and copy it manually.",
+    "open": "Open my signup"
+  },
+  "view": {
+    "title": "Your signup",
+    "loading": "Loading…",
+    "emailLabel": "Email address",
+    "issuedLabel": "Link issued",
+    "deleteInfo": "Deleting removes your email address and all links to it.",
+    "delete": "Delete signup",
+    "readError": "We can't show your signup right now."
+  },
+  "confirm": {
+    "title": "Delete your signup?",
+    "description": "This can't be undone.",
+    "confirm": "Yes, delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "error": "Deletion failed. Your signup is still saved. Please try again."
+  },
+  "deleted": {
+    "title": "Your signup is deleted",
+    "body": "Your email address and all links to it have been removed."
+  },
+  "notFound": {
+    "title": "Signup not found",
+    "body": "The link isn't valid, or the signup has been deleted."
+  }
+}
