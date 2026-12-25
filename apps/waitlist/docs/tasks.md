@@ -10,7 +10,7 @@ Ogrodje in odvisnosti pripravi orkestrator (`architecture.md`, »Priprava ogrodj
 | T3 | ux-ui-designer | - | `src/components/ui/**`, `src/app/globals.css`, `components.json` | F1.4, F1.7 (osnovne komponente) | done |
 | T4 | ux-writer | - | `messages/**`, `docs/copy/**` | F1.1, F1.2, F1.3, F1.5, F1.6, F2.2, F3.1, F3.2 (besedila) | done |
 | **2. val** | | | | | |
-| T5 | senior-dev-frontend | T1, T2, T3, T4 | `src/app/**` razen `globals.css`, `src/i18n/**`, `src/components/*.tsx`, `messages/**` (samo manjkajoči ključi) | F1.1–F1.7, F2.1, F2.2, F3.1, F3.2 | todo |
+| T5 | senior-dev-frontend | T1, T2, T3, T4 | `src/app/**` razen `globals.css`, `src/i18n/**`, `src/components/*.tsx`, `messages/**` (samo manjkajoči ključi) | F1.1–F1.7, F2.1, F2.2, F3.1, F3.2 | done |
 
 Naloga za vmesnik je ena: zaslona si delita ogrodje strani, preklop jezika in besedila, zato bi delitev dodala čakanje.
 
