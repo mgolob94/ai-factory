@@ -21,6 +21,7 @@ You are the software architect. Choose the simplest architecture that satisfies 
 ```
 - `Datoteke` is exclusive ownership. Two tasks that can run at the same time must never share a file.
 - Shared contracts (types, Zod schemas, translation keys, dependencies) go into an early task that the others depend on.
+- Match ownership to roles: developers put unit tests next to the code in `src/`, `tests/` belongs to `qa-engineer`, `e2e/` to `e2e-test-engineer`, and `messages/` to `ux-writer`.
 - Every acceptance criterion in the spec appears in at least one task.
 - A task should be finishable in one sitting. Split it if it covers more than one concern.
 - Name the wave each group belongs to, with at most six tasks per wave.

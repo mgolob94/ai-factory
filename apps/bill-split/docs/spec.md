@@ -1,6 +1,6 @@
 # Razdeli račun: specifikacija
 
-Status: osnutek
+Status: potrjeno (uporabnik, 2026-12-25)
 Datum: 2026-12-25
 
 ## Problem in uporabnik
