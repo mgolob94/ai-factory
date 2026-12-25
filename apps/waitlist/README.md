@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Čakalna lista
 
-## Getting Started
+> **To je preizkus tovarne agentov, ne izdelek.** Aplikacija teče samo lokalno (`127.0.0.1`), podatke hrani v SQLite in **ni pripravljena za prave osebne podatke**. Vpisujte samo izmišljene naslove.
 
-First, run the development server:
+Stran za prijavo na čakalno listo v slovenščini in angleščini. Obiskovalec odda e-naslov in dobi osebno povezavo, s katero vidi svojo prijavo in jo izbriše. E-pošte aplikacija ne pošilja. Obvestilo ob obrazcu omenja rok 12 mesecev, **samodejnega izbrisa pa še ni**.
+
+Več: [objava in njene ovire](docs/ops/deploy.md) · [pregled z odprtimi najdbami](docs/reviews/2026-12-25-1.md) · [tveganja GDPR](docs/gdpr/risks.md) · [specifikacija](docs/spec.md) · [spremembe](CHANGELOG.md)
+
+## Zagon
+
+Potrebujete Node.js 22.13 ali novejši in npm. Ukaze zaženite v `apps/waitlist`.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Odprite <http://127.0.0.1:3000/sl> (angleško: `/en`). Baza se ustvari ob prvi uporabi.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Ukazi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Ukaz | Kaj naredi |
+|---|---|
+| `npm run dev` | razvojni strežnik na `127.0.0.1` |
+| `npm run build` | produkcijska gradnja |
+| `npm run start` | zažene zgrajeno aplikacijo na `127.0.0.1` |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | tipi poti Next.js in TypeScript |
+| `npm test` | testi Vitest |
+| `npm run test:e2e` | testi Playwright; sami zgradijo aplikacijo, jo zaženejo na vratih 3100 in uporabijo `.data/e2e.db` |
 
-## Learn More
+Pred prvim `npm run test:e2e` namestite brskalnik z `npx playwright install chromium`.
 
-To learn more about Next.js, take a look at the following resources:
+## Spremenljivke okolja
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Za lokalno uporabo ni obvezna nobena. Vzorec je v `.env.example`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Ime | Namen |
+|---|---|
+| `DATABASE_PATH` | datoteka SQLite; privzeto `.data/waitlist.db` |
+| `PLAYWRIGHT_CHROMIUM_PATH` | samo testi: drug Chromium; nastavite v lupini |
+| `SITE_URL` | javni izvor strani, prebran ob gradnji (`canonical`, `hreflang`, zemljevid strani, `robots.txt`). Lokalno ga ne nastavljajte; brez njega `robots.txt` zavrne vse pajke |
 
-## Deploy on Vercel
+## Mape
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Pot | Vsebina |
+|---|---|
+| `src/app/` | strani, `/api/health`, `robots.txt`, zemljevid strani |
+| `src/components/` | zasloni in gradniki |
+| `src/server/` | server actions in logika prijave |
+| `src/db/` | dostop do SQLite in migracije |
+| `src/i18n/`, `messages/` | jezika in besedila |
+| `src/lib/` | pomožna koda |
+| `tests/`, `e2e/` | testi (nekaj jih je tudi ob kodi v `src/`) |
+| `docs/` | specifikacija, odločitve (`adr/`), GDPR, operativa in ostalo |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`AGENTS.md` ustvari in obnavlja Next.js (`next dev`).

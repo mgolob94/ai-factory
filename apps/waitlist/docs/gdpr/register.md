@@ -22,7 +22,7 @@ Pooblaščena oseba za varstvo podatkov: **[IZPOLNI ali "ni imenovana" z razlogo
 | `subscriber.email` (obrezan, male črke, edinstven, v berljivi obliki) | Vsebina prijave | Ne |
 | `access_link.token_hash` (SHA-256) | Ogled in izbris brez računa | Ne. Žetona v berljivi obliki ne hranimo |
 | `access_link.issued_at` | Prikaz na osebni strani, čas privolitve, rok hrambe | Ne |
-| `access_link.notice_version` (zdaj `v1`) | Dokaz, katero besedilo je veljalo ob oddaji | Ne, če je podlaga privolitev |
+| `access_link.notice_version` (zdaj `v2`) | Dokaz, katero besedilo je veljalo ob oddaji | Ne, če je podlaga privolitev |
 | `subscriber.id`, `access_link.id`, `subscriber_id` | Povezava med tabelama | Ne |
 
 Ne shranjujemo imena, naslova IP, jezika, brskalnika, vira obiska ali časa zadnjega ogleda.
@@ -44,9 +44,9 @@ Ne shranjujemo imena, naslova IP, jezika, brskalnika, vira obiska ali časa zadn
 ## Privolitve
 | Namen | Besedilo in različica | Kje se zabeleži | Kako se prekliče |
 |-------|-----------------------|-----------------|------------------|
-| D1 | `signup.noticePurpose`, `noticeData`, `noticeDeletion` v `messages/{sl,en}.json`, različica `v1` (obe jezikovni različici imata isto oznako) | `access_link.issued_at` in `notice_version` (strežniška konstanta) | Izbris na osebni strani (gumb in potrditev); brez povezave nova prijava istega naslova in izbris |
+| D1 | `signup.noticePurpose`, `noticeData`, `noticeDeletion` v `messages/{sl,en}.json`, različica `v2` (obe jezikovni različici imata isto oznako) | `access_link.issued_at` in `notice_version` (strežniška konstanta) | Izbris na osebni strani (gumb in potrditev); brez povezave nova prijava istega naslova in izbris |
 
-Obvestilo `v1` pove namen, privolitev, shranjene podatke, rok in izbris. **Ne pove:** upravljavca in kontakta, pravice do preklica privolitve, drugih pravic, pravice do pritožbe, in ne povezuje na politiko zasebnosti (glej `risks.md`, R8).
+Obvestilo `v2` pove namen, privolitev, njen preklic, shranjene podatke, rok, izbris, druge pravice in pritožbo. **Ne pove:** upravljavca in kontakta, in ne povezuje na politiko zasebnosti (glej `risks.md`, R8).
 
 ## Pravice posameznikov
 | Pravica | Kako jo aplikacija izvede | Preverjeno v kodi |

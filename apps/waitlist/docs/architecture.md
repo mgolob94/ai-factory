@@ -81,7 +81,7 @@ Navadni nizi brez parametrov in množin, v obeh datotekah ista struktura.
 ## Strežnik
 - **Prijava:** Zod naredi `trim`, male črke, preverjanje e-naslova in največ 254 znakov; nato žeton `randomBytes(32).toString("base64url")`, SHA-256 niza in `insertSignup`. Ista pot za nov in obstoječ naslov, brez poizvedbe »že obstaja« (F1.2).
 - **Ogled in izbris:** žeton mora ustrezati `^[A-Za-z0-9_-]{43}$`. Napačna oblika da `not_found` pri ogledu in `deleted` pri izbrisu, enako kot neznan žeton.
-- `NOTICE_VERSION = "v1"` je konstanta v `src/server/signup.ts`.
+- `NOTICE_VERSION = "v2"` je konstanta v `src/server/signup.ts`.
 - **Baza:** odpre se ob prvi uporabi (ne ob uvozu, ker module nalaga tudi `next build`), ena povezava v `globalThis` zaradi osveževanja v razvoju. Neuspelo odprtje se ne shrani, zato naslednji poskus začne znova. Pot je `process.env.DATABASE_PATH ?? ".data/waitlist.db"`. SQL, `PRAGMA` in migracija so v [podatkovnem modelu](db/data-model.md).
 - Akcije ne kličejo `revalidatePath`, `refresh`, `redirect` ali `cookies`; po dokumentaciji odgovor nato vsebuje samo vrnjeno vrednost.
 

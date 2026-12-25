@@ -40,7 +40,7 @@ CREATE INDEX access_link_subscriber_issued ON access_link (subscriber_id, issued
 - `CHECK` na e-naslovu je le varovalo: SQLite `lower()` pretvori samo ASCII, `trim()` odstrani samo presledke. Aplikacija **mora** pred zapisom narediti `trim().toLowerCase()`.
 - `id`: `crypto.randomUUID()`.
 - Žeton: `randomBytes(32).toString("base64url")`. V bazo gre samo SHA-256 niza žetona (32 bajtov); žeton se vrne uporabniku enkrat.
-- `notice_version`: strežniška konstanta (zdaj `v1`), nikoli vrednost iz obrazca. Ob vsaki spremembi besedila se poveča.
+- `notice_version`: strežniška konstanta (zdaj `v2`), nikoli vrednost iz obrazca. Ob vsaki spremembi besedila se poveča.
 - Migracija: `src/db/migrations/0001_init.sql`, različica v `PRAGMA user_version`, samo naprej.
 - Datoteka baze je v `.data/` in v `.gitignore`.
 

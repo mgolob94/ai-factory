@@ -31,4 +31,4 @@ Miren, neposreden in konkreten. Povemo, kaj se je zgodilo in kaj lahko oseba nar
 - `notFound.*` ne loči med napačno in izbrisano povezavo.
 
 ## Obvestilo ob obrazcu
-`signup.noticePurpose`, `noticeData` in `noticeDeletion` sledijo `docs/gdpr/register.md`, različica `v1`. Vsebinsko spremembo potrdi agent za GDPR; ob njej se spremeni tudi različica obvestila.
+`signup.noticePurpose`, `noticeData` in `noticeDeletion` sledijo `docs/gdpr/register.md`, različica `v2`. Vsebinsko spremembo potrdi agent za GDPR; ob njej se spremeni tudi različica obvestila.

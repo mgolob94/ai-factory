@@ -15,7 +15,7 @@ Nobeno tveganje ne ustavi lokalnega poskusa z izmišljenimi naslovi. R1 do R4 in
 | R5 | Srednje | Brez omejitve hitrosti je mogoče množično vpisovanje tujih naslovov in neomejeno dodajanje povezav. | Omejitev hitrosti pred javno objavo; če bo potrebovala naslov IP, ga dodati v evidenco z rokom. |
 | R6 | Srednje | Kdor dobi povezavo (zgodovina brskalnika, deljen telefon, posredovanje), vidi naslov in ga lahko izbriše. | Opozorilo ob povezavi: ne deli je. |
 | R7 | Nizko | Privolitev otrok, mlajših od 15 let, brez starševske odobritve ne velja (ZVOP-2, 8. člen). Starosti ne preverjamo. | Za izdelek, ki ni namenjen otrokom, brez polja za starost; pravnik naj potrdi. |
-| R8 | Visoko | Obvestilo `v1` ne pove pravice do preklica privolitve (člen 7(3)), drugih pravic in pravice do pritožbe (člen 13); politika zasebnosti v aplikaciji ni objavljena. | Dopolniti besedilo, povečati različico na `v2`, dodati stran s politiko in povezavo ob obrazcu. |
+| R8 | Visoko | Politika zasebnosti v aplikaciji ni objavljena. Preklic, pravice in pritožba so v obvestilu od različice `v2`. | Dodati stran s politiko in povezavo ob obrazcu. |
 | R9 | Nizko | `secure_delete` prepiše vsebino v datoteki baze, ne pa začasnega dnevnika transakcije; sledi izbrisanega naslova lahko ostanejo na disku. | Za poskus sprejemljivo; rešiti ob prehodu na PostgreSQL z določenimi roki kopij. |
 | R10 | Nizko | Ko bo dodan samodejni izbris: ponovna oddaja poteklega, še neizbrisanega naslova se izbriše kljub sveži privolitvi (`docs/db/data-model.md`). | Ob izvedbi R3 prijava najprej izbriše potekli zapis. |
 
