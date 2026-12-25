@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Vnesite znesek računa, napitnino in število oseb ter takoj vidite, koliko plača vsak."
+  },
+  "title": "Razdeli račun",
+  "language": {
+    "label": "Jezik",
+    "sl": "SL",
+    "en": "EN"
+  },
+  "fields": {
+    "bill": "Znesek računa (€)",
+    "tip": "Napitnina (%)",
+    "people": "Število oseb"
+  },
+  "errors": {
+    "bill": "Vnesite znesek od 0,01 do 100.000,00 €.",
+    "tip": "Vnesite celo število od 0 do 100.",
+    "people": "Vnesite celo število od 1 do 50."
+  },
+  "result": {
+    "perPerson": "Vsaka oseba plača",
+    "tip": "Napitnina",
+    "total": "Skupaj z napitnino",
+    "paid": "Skupaj plačano",
+    "surplus": "Presežek zaradi zaokrožitve",
+    "incomplete": "Za izračun vnesite veljavne podatke."
+  }
+}

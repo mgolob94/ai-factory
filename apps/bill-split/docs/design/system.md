@@ -21,7 +21,8 @@ Smer: **gostilniški listek**, torej topel papir na mizi, črnilo, črtkani loč
 - `--font-mono`: `ui-monospace, "SF Mono", Menlo, Consolas, monospace`; za vse zneske in vnose, z `tabular-nums`.
 - Naslov 18/24, 700. Oznake 14/20, 600. Besedilo in vrstice 16/24. Sporočila 14/20.
 - Vnosi 20 px (najmanj 16, da iOS ne poveča strani).
-- Znesek: `clamp(2rem, 10vw, 3rem)`, `line-height: 1`, 700, `white-space: nowrap`.
+- Znesek: `clamp(2rem, 10vw, 3rem)`, `line-height: 1`, 700, `white-space: nowrap`. Razred `text-[length:clamp(2rem,10vw,3rem)] leading-none`; lastnega imena `text-*` ne dodajaj, ker ga `cn` zamenja za barvo.
+- Ploščica ima pri širinah pod 375 px vodoravni notranji rob največ 12 px (`px-3`), da gre `200.000,00 €` v eno vrstico.
 
 ## Razmiki in radij
 - Lestvica 4, 8, 12, 16, 24, 48 px. Med skupinami polj 12 px.
@@ -34,12 +35,14 @@ Smer: **gostilniški listek**, torej topel papir na mizi, črnilo, črtkani loč
 |------------|-------|---------|
 | `Input` | ročno, v slogu shadcn, `src/components/ui/input.tsx` | višina 48 px, `type="text"`, desna poravnava, `autoComplete="off"` |
 | `Label` | ročno (`<label>`), `src/components/ui/label.tsx` | vedno vidna, povezana prek `htmlFor`; brez placeholderja namesto oznake |
+| `Button` | ročno, `src/components/ui/button.tsx` | vsaj 44 x 44 px, `type="button"`; različici `default` in `outline` |
+| `Card` | ročno, `src/components/ui/card.tsx` | listek: črtkana obroba, notranji rob 16 px, od 640 px 24 px |
 | Polje z napako | sestava obeh in `<p>` | `aria-invalid`, `aria-describedby`; obroba 2 px v destructive in besedilo |
-| Preklop jezika | dva navadna `<button>` | vsak vsaj 44 x 44 px, `aria-pressed`; izbrani ima polno ozadje primary in podčrtanje |
+| Preklop jezika | dva `Button` | `aria-pressed`; izbrani ima `variant="default"` (polno ozadje in podčrtanje), drugi `outline` |
 | Ploščica z rezultatom | navaden `<div>` | ves čas v DOM, `aria-live="polite"`, `aria-atomic="true"` |
 | Razčlenitev | `<dl>` | oznaka levo, znesek desno; skrite vrstice se ne izrišejo |
 
-Iz registra shadcn ni potrebno nič; kartica, gumb in obvestila niso potrebni.
+Register shadcn ni dosegljiv, zato so komponente napisane ročno. Obvestila niso potrebna.
 
 ## Pravila
 - `inputMode="decimal"` za znesek, `inputMode="numeric"` za napitnino in osebe. Vnosa ne preoblikuj in ne filtriraj med tipkanjem.

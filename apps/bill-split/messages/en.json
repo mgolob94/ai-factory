@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Enter the bill, tip and number of people to see right away how much each person pays."
+  },
+  "title": "Split the bill",
+  "language": {
+    "label": "Language",
+    "sl": "SL",
+    "en": "EN"
+  },
+  "fields": {
+    "bill": "Bill amount (€)",
+    "tip": "Tip (%)",
+    "people": "Number of people"
+  },
+  "errors": {
+    "bill": "Enter an amount from €0.01 to €100,000.00.",
+    "tip": "Enter a whole number from 0 to 100.",
+    "people": "Enter a whole number from 1 to 50."
+  },
+  "result": {
+    "perPerson": "Each person pays",
+    "tip": "Tip",
+    "total": "Total with tip",
+    "paid": "Total paid",
+    "surplus": "Extra due to rounding",
+    "incomplete": "Enter valid values to see the result."
+  }
+}
