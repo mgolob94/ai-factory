@@ -1,0 +1,53 @@
+name: bill-split
+
+# Checks only. Nothing here deploys, and no secrets are used.
+on:
+  pull_request:
+    paths:
+      - "apps/bill-split/**"
+      - ".github/workflows/bill-split.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/bill-split/**"
+      - ".github/workflows/bill-split.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bill-split-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/bill-split
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/bill-split/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --forbid-only
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bill-split-playwright-traces
+          path: apps/bill-split/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
