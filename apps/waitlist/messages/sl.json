@@ -14,7 +14,7 @@
     "emailLabel": "E-naslov",
     "noticePurpose": "Vaš e-naslov uporabimo za obvestilo o lansiranju izdelka. Z oddajo obrazca v to privolite.",
     "noticeData": "Shranimo e-naslov, zgoščeno vrednost kode iz vaše povezave, čas njene izdaje in različico tega obvestila. Podatke hranimo do izbrisa, najdlje 12 mesecev od prve prijave.",
-    "noticeDeletion": "Prijavo lahko izbrišete prek osebne povezave, ki jo dobite po oddaji. Če povezavo izgubite, znova oddajte isti e-naslov in dobili boste novo povezavo za izbris.",
+    "noticeDeletion": "Privolitev lahko kadar koli prekličete z izbrisom prijave prek osebne povezave, ki jo dobite po oddaji; to ne vpliva na obdelavo pred preklicem. Če povezavo izgubite, znova oddajte isti e-naslov in dobili boste novo povezavo za izbris. Imate tudi pravico do dostopa, popravka, omejitve obdelave, prenosa podatkov in pritožbe pri Informacijskem pooblaščencu.",
     "submit": "Prijavi me",
     "submitting": "Prijavljam …",
     "invalidEmail": "Vpišite veljaven e-naslov.",
@@ -44,7 +44,7 @@
     "confirm": "Da, izbriši",
     "deleting": "Brišem …",
     "cancel": "Prekliči",
-    "error": "Izbris ni uspel. Vaša prijava je še shranjena. Poskusite znova."
+    "error": "Izbrisa ni bilo mogoče potrditi. Poskusite znova."
   },
   "deleted": {
     "title": "Prijava je izbrisana",

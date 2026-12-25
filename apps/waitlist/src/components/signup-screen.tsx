@@ -28,6 +28,12 @@ export function SignupScreen() {
   const [email, setEmail] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Keeps an address typed before hydration: the next render would overwrite it with "".
+  useEffect(() => {
+    const typed = inputRef.current?.value;
+    if (typed) setEmail(typed);
+  }, []);
+
   useEffect(() => {
     if (state.status === "invalid_email" || state.status === "error") inputRef.current?.focus();
   }, [state]);
@@ -65,7 +71,7 @@ export function SignupScreen() {
             aria-describedby={invalid ? "email-error" : undefined}
           />
           {invalid && (
-            <p id="email-error" className="text-sm text-destructive">
+            <p id="email-error" role="alert" className="text-sm text-destructive">
               {m.signup.invalidEmail}
             </p>
           )}

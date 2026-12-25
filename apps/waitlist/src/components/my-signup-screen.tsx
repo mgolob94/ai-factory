@@ -71,7 +71,9 @@ export function MySignupScreen() {
   if (token === "" || result?.status === "not_found") {
     return (
       <ScreenShell title={m.notFound.title}>
-        <ScreenTitle key="not-found">{m.notFound.title}</ScreenTitle>
+        <ScreenTitle key="not-found" autoFocus={attempt > 0}>
+          {m.notFound.title}
+        </ScreenTitle>
         <p>{m.notFound.body}</p>
         <ToForm />
       </ScreenShell>
@@ -82,7 +84,10 @@ export function MySignupScreen() {
 
   return (
     <ScreenShell title={m.view.title} busy={(loading && token !== null) || deletingToken === token}>
-      <ScreenTitle>{m.view.title}</ScreenTitle>
+      {/* A retry removes the focused button; a new heading takes the focus. */}
+      <ScreenTitle key={attempt} autoFocus={attempt > 0}>
+        {m.view.title}
+      </ScreenTitle>
       {loading && <p role="status">{m.view.loading}</p>}
       {result?.status === "error" && (
         <>
@@ -106,6 +111,8 @@ export function MySignupScreen() {
           issuedAt={result.issuedAt}
           onDeletingChange={(deleting) => setDeletingToken(deleting ? token : null)}
           onDeleted={() => {
+            // Drop the deleted data, so that the old link cannot show it again.
+            setLoaded((current) => (current?.token === token ? null : current));
             // Another link may have been pasted while the call was running.
             if (readToken() !== token) return;
             const { pathname, search } = window.location;

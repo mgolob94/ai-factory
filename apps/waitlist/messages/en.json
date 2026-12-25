@@ -14,7 +14,7 @@
     "emailLabel": "Email address",
     "noticePurpose": "We use your email address to tell you about the product launch. By submitting the form, you consent to this.",
     "noticeData": "We store your email address, a hash of the code in your link, the time the link was issued and the version of this notice. We keep this data until you delete it, for no longer than 12 months from your first signup.",
-    "noticeDeletion": "You can delete your signup using the personal link you get after submitting. If you lose the link, submit the same email address again and you'll get a new link for deleting it.",
+    "noticeDeletion": "You can withdraw your consent at any time by deleting your signup with the personal link you get after submitting; this doesn't affect earlier processing. If you lose the link, submit the same email address again and you'll get a new link for deleting it. You also have the right to access, correct, restrict and transfer your data, and to complain to the Information Commissioner of Slovenia.",
     "submit": "Sign me up",
     "submitting": "Signing you up…",
     "invalidEmail": "Enter a valid email address.",
@@ -44,7 +44,7 @@
     "confirm": "Yes, delete",
     "deleting": "Deleting…",
     "cancel": "Cancel",
-    "error": "Deletion failed. Your signup is still saved. Please try again."
+    "error": "We couldn't confirm the deletion. Please try again."
   },
   "deleted": {
     "title": "Your signup is deleted",
