@@ -53,7 +53,7 @@ Priporočilo: za aplikacijo predvideti 256 MB, za gradnjo na strežniku vsaj 1 G
 - Posrednik naj ne predpomni HTML (aplikacija pošlje `s-maxage=31536000`, zato bi po izdaji stregel staro stran).
 
 ### Dnevniki (`docs/gdpr/register.md`, D1)
-- Dnevniki dostopa so izklopljeni (nginx: `access_log off;`; Caddy: brez direktive `log`). Če so potrebni, so bodisi brez IP-naslovov bodisi samodejno izbrisani po največ 14 dneh.
+- Dnevniki dostopa so vključeni, kot piše v obvestilu o zasebnosti, in se samodejno izbrišejo po največ 14 dneh, skupaj z varnostnimi kopijami. Če se ob objavi izklopijo, je treba najprej popraviti obvestilo (`docs/gdpr/privacy-policy.{sl,en}.md` in `messages/{sl,en}.json`).
 - Dnevniki napak posrednika lahko vsebujejo IP-naslove, zato tudi zanje velja izbris po največ 14 dneh (dnevna rotacija z `logrotate` ali `MaxRetentionSec` v journald, ki velja za ves dnevnik strežnika).
 - `next start` zahtev ne beleži.
 
@@ -109,4 +109,5 @@ Orodje za nadzor in prejemnik obvestil še nista izbrana.
 
 ## Odprto pred objavo
 - Domena in DNS.
-- V `docs/gdpr/register.md`: upravljavec, pogodba o obdelavi s Hetznerjem, odstranitev vrstice Vercel; dostop do strežnika z dvofaktorsko prijavo.
+- Ime upravljavca in kontaktni e-naslov namesto `[IZPOLNI: ...]` v `messages/{sl,en}.json`, `docs/gdpr/privacy-policy.{sl,en}.md` in `docs/gdpr/register.md`.
+- V `docs/gdpr/register.md`: upravljavec, pogodba o obdelavi s Hetznerjem; dostop do strežnika z dvofaktorsko prijavo.

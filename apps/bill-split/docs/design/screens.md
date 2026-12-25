@@ -1,6 +1,6 @@
-# Razdeli račun: zaslon
+# Razdeli račun: zaslona
 
-Ena stran, en tok, brez gumba za izračun. Glavno dejanje je vnos zneska; rezultat se računa sproti. Besedila so osnutek.
+Glavni zaslon je izračun (`/`); kratka stran `/zasebnost` je opisana na koncu. En tok, brez gumba za izračun. Glavno dejanje je vnos zneska; rezultat se računa sproti. Besedila so osnutek.
 Namen: gost pri mizi takoj vidi, koliko plača vsak.
 
 ## Vrstni red vsebine
@@ -9,6 +9,7 @@ Namen: gost pri mizi takoj vidi, koliko plača vsak.
 3. Znesek računa (€), čez vso širino.
 4. Napitnina (%) in Število oseb, v isti vrsti.
 5. Razčlenitev: Napitnina, Skupaj z napitnino, nato po potrebi Skupaj plačano in Presežek zaradi zaokrožitve.
+6. Pod listkom povezava »Zasebnost«.
 
 Vrstni red v DOM in s tipko Tab je enak vidnemu. Rezultat je nad polji, da ga tipkovnica ne prekrije.
 
@@ -33,9 +34,11 @@ Vrstni red v DOM in s tipko Tab je enak vidnemu. Rezultat je nad polji, da ga ti
 
 | Širina | Postavitev |
 |--------|------------|
-| 320 px | Listek s 12 px zunanjega in 16 px notranjega roba. Polji v vrsti sta široki po 126 px. Znesek v ploščici 32 px. Daljše oznake in sporočila se prelomijo, zneski nikoli. |
+| 320 px | Listek s 12 px zunanjega in 16 px notranjega roba. Polji v vrsti sta široki po 126 px. Znesek v ploščici 32 px. Daljše oznake in sporočila se prelomijo, zneski nikoli. Robovi in znesek so omejeni tudi s širino zaslona oziroma ploščice (`docs/design/system.md`). |
 | 375 px | Enako; znesek v ploščici 37,5 px. |
 | 1280 px | Isti en stolpec: listek širine 448 px, vodoravno na sredini, 48 px od vrha, notranji rob 24 px. Znesek 48 px. Brez drugega stolpca. |
+
+Pri povečani pisavi se polji Napitnina in Število oseb postavita druga pod drugo, ko stolpec ne doseže 7rem, znesek v razčlenitvi pa gre pod oznako.
 
 ## Tipkovnica na telefonu
 - Glava, ploščica in vsa tri polja merijo skupaj približno 310 px, zato naj bi bili vidni tudi nad številsko tipkovnico na manjšem telefonu. To je ocena, na napravi ni preverjena.
@@ -60,4 +63,9 @@ Uspeh je stanje »Veljavno«; dodatnega potrdila ni.
 - Prazen znesek računa nima sporočila. Prazna napitnina ali število oseb ga imata.
 - V vrsti z dvema poljema sporočilo ostane v svojem stolpcu (dve do tri vrstice), polji ostaneta poravnani zgoraj.
 - Sporočila so tista iz tabele napak v `docs/spec.md`.
-- Preklop jezika ohrani vnose, stanje napak in položaj na strani.
+- Preklop jezika ohrani vnose, stanje napak in položaj na strani. Vnosi, napake in jezik se ohranijo tudi ob obisku strani `/zasebnost`.
+
+## Zasebnost (`/zasebnost`)
+- Enak listek in glava: `h1` »Zasebnost« in preklop SL / EN. Sledi devet kratkih razdelkov (`h2` 16 px, 700, in odstavki), med razdelki 16 px.
+- Pod listkom povezava »Nazaj na izračun«.
+- Po prehodu med stranema je fokus na `h1`. Posebnih stanj ni; besedilo je statično.
