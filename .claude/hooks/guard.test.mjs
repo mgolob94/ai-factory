@@ -34,8 +34,8 @@ blocked("konektor", mcp, ["mcp__Vercel__request_promote", "mcp__Vercel__create_d
 allowed("konektor", mcp, ["mcp__Vercel__get_runtime_logs", "mcp__Supabase__list_tables", "mcp__Notion__notion-create-pages"]);
 
 const reviewer = (c) => bash(c, "code-reviewer");
-blocked("pregledovalcu", reviewer, ["rm -rf src", "echo x > src/a.ts", "git commit -m x", "npm audit fix", "find . -delete", "ls; touch a", "echo $(touch a)", "curl https://example.com", "npm install x"]);
-allowed("pregledovalcu", reviewer, ["git diff main...HEAD", "npm run typecheck 2>&1 | tail -20", "cd apps/a && npm test", "npm audit --omit=dev", "grep -n 'a > b; c' src/a.ts", "find src -name '*.ts'", "curl -s http://localhost:3000/"]);
+blocked("pregledovalcu", reviewer, ["rm -rf src", "echo x > src/a.ts", "git commit -m x", "npm audit fix", "find . -delete", "ls; touch a", "echo $(touch a)", "curl https://example.com", "npm install x", "sed -i s/a/b/ src/a.ts", "sed -n 'w /repo/x' a"]);
+allowed("pregledovalcu", reviewer, ["git diff main...HEAD", "node -v", "sed -n '1,40p' src/a.ts", "npm run typecheck 2>&1 | tail -20", "cd apps/a && npm test", "npm audit --omit=dev", "grep -n 'a > b; c' src/a.ts", "find src -name '*.ts'", "curl -s http://localhost:3000/"]);
 
 const scope = [
   ["senior-dev-frontend", "apps/a/src/app/page.tsx", true],

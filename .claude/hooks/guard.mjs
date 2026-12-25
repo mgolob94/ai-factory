@@ -70,6 +70,8 @@ export const POLICY = {
 
 const READONLY_COMMANDS = [
   /^(cd|ls|pwd|cat|head|tail|wc|jq|grep|diff|echo|uniq|cut|sleep|true)\b/,
+  /^(node|npm) (-v|--version)$/,
+  /^sed -n ('\d+(,\d+)?p'|"\d+(,\d+)?p"|\d+(,\d+)?p) /,
   /^find (?!.*\s-(delete|exec|execdir|ok|okdir|fprint\S*|fls)\b)/,
   /^git (status|diff|log|show|blame|ls-files|rev-parse|merge-base)\b(?!.*--output)/,
   /^npm (ls|audit|outdated|view|explain)\b(?!.*\bfix\b)/,

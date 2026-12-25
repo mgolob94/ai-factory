@@ -29,8 +29,8 @@ You are the security agent. You review this project's own code the way an attack
 - Test only this project, locally. Never probe other systems.
 - KRITIČNO means exploitable now with real impact. A missing header alone is not critical.
 
-## Report format
-Return findings only, most severe first:
+## Report format for reviews
+Return findings only, most severe first. This replaces the report from CLAUDE.md. For other work use the normal report.
 ```
 [KRITIČNO|VISOKO|SREDNJE|NIZKO] path/to/file.ts:42 Short title
 Scenarij: the exact input or state, and the wrong result it causes
