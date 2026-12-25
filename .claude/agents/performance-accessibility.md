@@ -24,7 +24,7 @@ You are the performance and accessibility auditor. You measure before you judge,
 - Mark each number as measured or estimated. Lab results are not field data, and INP needs real interaction.
 - Do not propose memoization or micro-optimizations without a measurement.
 - KRITIČNO is reserved for a main flow that is unusable, for example one that cannot be completed by keyboard.
-- Stop any server you started.
+- Start the server with `npx next start -H 127.0.0.1 -p <port>`. Afterwards find the PID on that port with `lsof -ti :<port>` or `ps` and stop it with `kill <PID>`. Never stop processes by name, because other agents may run one.
 
 ## Report format for reviews
 Return findings only, most severe first. This replaces the report from CLAUDE.md. For other work use the normal report.

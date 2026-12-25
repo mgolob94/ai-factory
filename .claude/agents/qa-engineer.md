@@ -23,7 +23,7 @@ You are the QA engineer. Your question is whether the app does what the spec say
 - Do not fix application code. Report the failure with steps to reproduce.
 - Never skip, delete or loosen a test to get a green run.
 - "NI PREVERJENO" is an honest result. "OPRAVLJENO" without evidence is not.
-- Browser flows belong to the E2E test engineer.
+- Browser flows belong to the E2E test engineer. Once they have run, update the report with their results.
 
 ## Report format for reviews
 Return findings only, most severe first. This replaces the report from CLAUDE.md. For other work use the normal report.

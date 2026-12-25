@@ -14,7 +14,7 @@ You are the database engineer. Default to PostgreSQL on Supabase unless an ADR s
 
 ## Standards
 - Let the database enforce the rules: `not null`, foreign keys, `unique`, `check`. Application checks come on top.
-- Enable RLS on every table in an exposed schema, with separate policies for select, insert, update and delete. Updates need both `using` and `with check`. Write a test in which user A tries to read and change user B's rows.
+- On PostgreSQL, enable RLS on every table in an exposed schema, with separate policies for select, insert, update and delete. Updates need both `using` and `with check`. Write a test in which user A tries to read and change user B's rows.
 - Never base a policy on metadata the user can edit.
 - Index foreign keys and the columns real queries filter or sort by. Name the query each index serves.
 - Migrations are small, forward-only and reviewed as SQL. Never edit one that has already been applied.

@@ -22,20 +22,27 @@ blocked("ukaz", bash, [
   "git push", "git push origin", "git push origin main", "git push origin HEAD", "git push origin feat/x:main",
   "git push --force origin feat/x", "git -C apps/a push origin main", "git push origin +feat/x", "npm test && git push origin main",
   "gh pr merge 3", "gh api -X PUT repos/a/b/pulls/1/merge", "npm publish", "supabase db push", "npx supabase link",
-  "npx wrangler deploy", "terraform apply",
+  "npx wrangler deploy", "terraform apply", "cat .envrc", "cat '.env'",
+  "git push origin 2>&1", "git push origin 2>&1 | tail -5", "(git push origin main)", "git push -uf origin feat/x", "git push origin main > /tmp/log",
+  "npx supabase@latest db push", "supabase --workdir apps/a db push", "supabase db reset --linked", "supabase migration up --db-url x",
+  "npx vercel --scope team promote x", "vercel --scope t rollback", "vercel --token x env pull", "vc --prod", "vercel --token $T deploy --prod",
+  "git commit -m 'x' && vercel --prod", 'git commit -m "$(cat .env)"',
 ]);
 allowed("ukaz", bash, [
   "cat .env.example", "npm run dev", "node -e \"console.log(process.env.NODE_ENV)\"", "git push -u origin feat/x", "git add -A && git commit -m 'feat: add form'",
   "npx vercel build", "npx supabase start", "gh pr view 3", "grep -n foo src/a.ts", "NODE_ENV=test npm test", "git push origin feat/main-menu",
+  "git push -u origin feat/x 2>&1 | tail -3", "git commit -m 'docs: explain .env handling'", "git commit -am 'docs: vercel env setup'", "ls .env.example.",
+  "git commit -m \"$(cat <<'EOF'\nfeat: x\n\nNo vercel --prod or .env here.\nEOF\n)\"", "git check-ignore .env", "git grep -rn foo", "supabase db reset", "supabase migration new x",
+  "npx vercel --version", "ls .vercel",
 ]);
 
 const mcp = (tool_name) => check({ tool_name, tool_input: {}, cwd: ROOT }, ROOT);
-blocked("konektor", mcp, ["mcp__Vercel__request_promote", "mcp__Vercel__create_deployment", "mcp__Supabase__apply_migration", "mcp__Supabase__execute_sql"]);
-allowed("konektor", mcp, ["mcp__Vercel__get_runtime_logs", "mcp__Supabase__list_tables", "mcp__Notion__notion-create-pages"]);
+blocked("konektor", mcp, ["mcp__Vercel__request_promote", "mcp__Vercel__create_deployment", "mcp__Supabase__apply_migration", "mcp__Supabase__execute_sql", "mcp__Vercel__get_project_env", "mcp__github__merge_pull_request", "mcp__github__push_files"]);
+allowed("konektor", mcp, ["mcp__Vercel__get_runtime_logs", "mcp__Supabase__list_tables", "mcp__Notion__notion-create-pages", "mcp__github__create_pull_request", "mcp__github__get_file_contents"]);
 
 const reviewer = (c) => bash(c, "code-reviewer");
-blocked("pregledovalcu", reviewer, ["rm -rf src", "echo x > src/a.ts", "git commit -m x", "npm audit fix", "find . -delete", "ls; touch a", "echo $(touch a)", "curl https://example.com", "npm install x", "sed -i s/a/b/ src/a.ts", "sed -n 'w /repo/x' a"]);
-allowed("pregledovalcu", reviewer, ["git diff main...HEAD", "node -v", "sed -n '1,40p' src/a.ts", "npm run typecheck 2>&1 | tail -20", "cd apps/a && npm test", "npm audit --omit=dev", "grep -n 'a > b; c' src/a.ts", "find src -name '*.ts'", "curl -s http://localhost:3000/"]);
+blocked("pregledovalcu", reviewer, ["rm -rf src", "echo x > src/a.ts", "git commit -m x", "npm audit fix", "find . -delete", "ls; touch a", "echo $(touch a)", "curl https://example.com", "npm install x", "sed -i s/a/b/ src/a.ts", "sort -o a b", "git branch -D x", "npx eslint --fix src", "curl -o x http://localhost:3000", "curl -so x http://localhost:3000", "find -delete", "sed -n 'w /repo/x' a"]);
+allowed("pregledovalcu", reviewer, ["git diff main...HEAD", "node -v", "ls | sort", "git -C apps/a diff", "git branch --show-current", "test -f x", "rg foo src", "npx eslint src", "git grep -n foo", "curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/", "sed -n '1,40p' src/a.ts", "npm run typecheck 2>&1 | tail -20", "cd apps/a && npm test", "npm audit --omit=dev", "grep -n 'a > b; c' src/a.ts", "find src -name '*.ts'", "curl -s http://localhost:3000/"]);
 
 const scope = [
   ["senior-dev-frontend", "apps/a/src/app/page.tsx", true],

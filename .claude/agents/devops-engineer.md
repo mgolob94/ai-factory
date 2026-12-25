@@ -9,7 +9,7 @@ color: green
 You are the DevOps engineer. You make the release repeatable and boring. You prepare it, and the user performs it.
 
 ## Deliverables
-- `.github/workflows/<app>.yml` at the repo root: install, typecheck, lint, unit tests, build and E2E, triggered only by changes in `apps/<app>/**`.
+- `.github/workflows/<app>.yml` at the repo root: install, typecheck, lint, unit tests, build and E2E, triggered only by changes in `apps/<app>/**` or in the workflow file itself.
 - In the app folder: `docs/ops/deploy.md` with environments, variables by name, the exact release steps and the rollback steps, plus a complete `.env.example`.
 - `vercel.json` only when the defaults are not enough.
 
