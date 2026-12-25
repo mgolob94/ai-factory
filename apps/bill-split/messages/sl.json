@@ -14,7 +14,7 @@
     "people": "Število oseb"
   },
   "errors": {
-    "bill": "Vnesite znesek od 0,01 do 100.000,00 €.",
+    "bill": "Vnesite znesek od 0,01 do 100.000,00 €.",
     "tip": "Vnesite celo število od 0 do 100.",
     "people": "Vnesite celo število od 1 do 50."
   },
